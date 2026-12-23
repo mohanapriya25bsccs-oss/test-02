@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_bird_card.html" import bird_card %}
+{% block title %}Explore Wild Birds – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-flex">
+    <div>
+      <span class="section-kicker"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Field Guide Catalog</span>
+      <h1>Explore Wild Birds</h1>
+      <p>Search by common or scientific name and filter by habitat, family, size, conservation status, or migration pattern.</p>
+    </div>
+    <a href="{{ url_for('hotspots') }}" class="btn btn-cream">
+      <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Birdwatching Hotspots Map
+    </a>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <form id="birdFilterForm" method="get" action="{{ url_for('explore_birds') }}" class="filter-panel" role="search">
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="filter-q">Search Species</label>
+          <input id="filter-q" type="search" name="q" value="{{ filters.q }}" class="form-control" placeholder="Common name, scientific name, or family..." />
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-habitat">Habitat</label>
+          <select id="filter-habitat" name="habitat" class="form-control">
+            <option value="">All Habitats</option>
+            {% for h in options.habitats %}
+              <option value="{{ h }}" {% if filters.habitat == h %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-family">Bird Family</label>
+          <select id="filter-family" name="family" class="form-control">
+            <option value="">All Families</option>
+            {% for f in options.families %}
+              <option value="{{ f }}" {% if filters.family == f %}selected{% endif %}>{{ f }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-size">Size</label>
+          <select id="filter-size" name="size" class="form-control">
+            <option value="">All Sizes</option>
+            {% for s in options.sizes %}
+              <option value="{{ s }}" {% if filters.size == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-status">Conservation Status</label>
+          <select id="filter-status" name="status" class="form-control">
+            <option value="">All Statuses</option>
+            {% for st in options.statuses %}
+              <option value="{{ st }}" {% if filters.status == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="flex-between mt-2" style="padding-top: 0.75rem; border-top: 1px solid var(--cream-200);">
+        <div class="flex-row">
+          <label for="filter-migratory" class="text-sm" style="font-weight:600; color: var(--forest-900);">Movement:</label>
+          <select id="filter-migratory" name="migratory" class="form-control" style="width:auto; padding:0.42rem 0.7rem;">
+            <option value="">Any</option>
+            {% for m in options.migratory_options %}
+              <option value="{{ m }}" {% if filters.migratory == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="filter-sort" class="text-sm" style="font-weight:600; color: var(--forest-900); margin-left:0.4rem;">Sort:</label>
+          <select id="filter-sort" name="sort" class="form-control" style="width:auto; padding:0.42rem 0.7rem;">
+            <option value="name_asc" {% if filters.sort == 'name_asc' %}selected{% endif %}>Name (A–Z)</option>
+            <option value="name_desc" {% if filters.sort == 'name_desc' %}selected{% endif %}>Name (Z–A)</option>
+            <option value="size_asc" {% if filters.sort == 'size_asc' %}selected{% endif %}>Size (Small → Large)</option>
+            <option value="size_desc" {% if filters.sort == 'size_desc' %}selected{% endif %}>Size (Large → Small)</option>
+            <option value="status" {% if filters.sort == 'status' %}selected{% endif %}>Conservation Priority</option>
+          </select>
+        </div>
+
+        <div class="flex-row">
+          <a href="{{ url_for('explore_birds') }}" class="btn btn-sm btn-outline">Reset Filters</a>
+          <button type="submit" class="btn btn-sm btn-primary">Apply Filters</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="results-bar">
+      <span id="birdResultsCount">Showing <strong>{{ birds|length }}</strong> wild bird species (sample educational records).</span>
+      <span id="birdFilterLoading" style="display:none; align-items:center; gap:0.45rem;">
+        <span class="spinner spinner-dark" aria-hidden="true"></span> Updating results...
+      </span>
+    </div>
+
+    <div id="birdsGrid" class="grid grid-3" data-logged-in="{{ '1' if current_user else '0' }}" data-login-url="{{ url_for('login', next=url_for('explore_birds')) }}">
+      {% for bird in birds %}
+        {{ bird_card(bird, fav_ids) }}
+      {% else %}
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-state-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></div>
+          <h3>No matching wild birds found</h3>
+          <p class="text-muted">Try clearing one of your filters or searching with a broader common or scientific name.</p>
+          <a href="{{ url_for('explore_birds') }}" class="btn btn-primary mt-1">Show All Species</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

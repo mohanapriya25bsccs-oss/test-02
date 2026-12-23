@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Barn Owl (Tyto alba) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-barn-owl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#29413a"/>
+      <stop offset="100%" stop-color="#d6b88e"/>
+    </linearGradient>
+    <clipPath id="frame-barn-owl">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-barn-owl)">
+    <rect width="600" height="450" fill="url(#sky-barn-owl)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#5c6c4e" opacity="0.34"/>
+    
+          <!-- Moon -->
+          <circle cx="495" cy="112" r="42" fill="#fbf2d9" opacity="0.88"/>
+          <!-- Meadow Fence Post -->
+          <rect x="276" y="315" width="66" height="145" rx="6" fill="#6f533b"/>
+          <rect x="266" y="308" width="86" height="14" rx="4" fill="#826349"/>
+          <!-- Grass silhouettes -->
+          <path d="M90 450 Q110 385 102 350 M120 450 Q145 390 150 360 M465 450 Q450 390 458 355 M510 450 Q495 395 490 365" stroke="#2c3d2f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- Owl body -->
+          <ellipse cx="309" cy="245" rx="52" ry="70" fill="#f7f2e8" stroke="#c8b08a" stroke-width="2"/>
+          <!-- Golden-buff back & wings -->
+          <path d="M262 208 Q248 258 272 308 Q296 290 294 235 Q286 208 262 208 Z" fill="#c5965d"/>
+          <path d="M356 208 Q372 260 344 310 Q320 290 326 235 Q334 208 356 208 Z" fill="#c5965d"/>
+          <path d="M268 232 L276 236 M278 260 L286 264 M340 232 L348 236 M332 262 L340 266" stroke="#7d5c38" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Heart-shaped facial disc -->
+          <path d="M309 194 C282 188 268 164 282 146 C292 135 305 142 309 152 C313 142 326 135 336 146 C350 164 336 188 309 194 Z" fill="#fffdf8" stroke="#b98952" stroke-width="4.5"/>
+          <circle cx="295" cy="166" r="5" fill="#1f1b18"/>
+          <circle cx="323" cy="166" r="5" fill="#1f1b18"/>
+          <path d="M304 174 L309 185 L314 174 Z" fill="#d9b48d"/>
+          <!-- Talons -->
+          <path d="M294 310 L290 320 M300 310 L298 321 M320 310 L320 321 M326 310 L330 320" stroke="#7a6856" stroke-width="3" stroke-linecap="round"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Barn Owl</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Tyto alba · Field-Guide Plate</text>
+  </g>
+</svg>

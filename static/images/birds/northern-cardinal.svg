@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Northern Cardinal (Cardinalis cardinalis) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-northern-cardinal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7efe8"/>
+      <stop offset="100%" stop-color="#f8f4ea"/>
+    </linearGradient>
+    <clipPath id="frame-northern-cardinal">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-northern-cardinal)">
+    <rect width="600" height="450" fill="url(#sky-northern-cardinal)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#b9cbb4" opacity="0.34"/>
+    
+          <!-- Branch & evergreen needles -->
+          <path d="M40 315 Q260 280 580 320" stroke="#5e4938" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M120 298 L95 245 M120 298 L145 242 M460 306 L445 255 M460 306 L495 256 M460 306 L510 288" stroke="#2d5a40" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="132" cy="285" r="7" fill="#c9362b"/><circle cx="144" cy="292" r="6" fill="#a8261d"/>
+          <!-- Tail -->
+          <path d="M242 252 L176 355 L208 362 L272 266 Z" fill="#9c1f24"/>
+          <!-- Body -->
+          <ellipse cx="298" cy="228" rx="68" ry="52" transform="rotate(-14 298 228)" fill="#c9242b"/>
+          <path d="M242 246 Q290 212 332 232 Q310 278 248 264 Z" fill="#9f1b21"/>
+          <!-- Head & Crest -->
+          <circle cx="352" cy="176" r="34" fill="#d1262d"/>
+          <path d="M322 154 L344 108 L368 148 Z" fill="#c9242b"/>
+          <!-- Black mask -->
+          <path d="M366 158 C388 158 394 180 382 196 C370 202 356 196 356 180 Z" fill="#1e1c1c"/>
+          <circle cx="370" cy="172" r="4.5" fill="#fff"/><circle cx="370" cy="172" r="2.8" fill="#111"/>
+          <!-- Conical coral bill -->
+          <path d="M380 166 L416 178 L380 190 Z" fill="#eb6c34" stroke="#b9481a" stroke-width="1.4"/>
+          <!-- Feet -->
+          <path d="M294 276 L292 296 M318 274 L318 296" stroke="#4f3c33" stroke-width="4" stroke-linecap="round"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Northern Cardinal</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Cardinalis cardinalis · Field-Guide Plate</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_bird_card.html" import bird_card %}
+{% block title %}Favourite Birds – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-flex">
+    <div>
+      <span class="section-kicker"><i class="fa-solid fa-heart" aria-hidden="true"></i> Saved Species</span>
+      <h1>Favourite Birds</h1>
+      <p>Keep track of the wild birds you love most or hope to observe on your next field walk.</p>
+    </div>
+    <a href="{{ url_for('explore_birds') }}" class="btn btn-cream">
+      <i class="fa-solid fa-compass" aria-hidden="true"></i> Explore More Species
+    </a>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    {% if birds %}
+      <p class="text-muted mb-3">You have <strong>{{ birds|length }}</strong> saved favourite species. Tap a heart to remove a species anytime.</p>
+      <div class="grid grid-3" id="favouritesGrid">
+        {% for bird in birds %}
+          {{ bird_card(bird, fav_ids) }}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-regular fa-heart" aria-hidden="true"></i></div>
+        <h3>No favourite birds saved yet</h3>
+        <p class="text-muted">Browse the BirdBuddy species guide and tap the heart icon on any bird card or profile page.</p>
+        <a href="{{ url_for('explore_birds') }}" class="btn btn-primary mt-1">Explore Wild Birds</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

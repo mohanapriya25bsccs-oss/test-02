@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% from "_bird_card.html" import bird_card %}
+
+{% block title %}BirdBuddy – Smart Birdwatching Companion{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" aria-label="Welcome to BirdBuddy">
+  <img src="{{ url_for('static', filename='images/hero-wetland.jpg') }}" alt="Misty wild forest wetland at golden hour with cranes and birds in flight" class="hero-bg" />
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <span class="hero-pill">
+      <i class="fa-solid fa-binoculars" aria-hidden="true"></i>
+      Wild Birdwatching &amp; Conservation Companion
+    </span>
+    <h1>Discover the wild birds around you.</h1>
+    <p class="hero-lead">
+      Identify species from photographs or field recordings, explore rich scientific profiles, log sightings into your personal life list, and follow seasonal migration corridors responsibly.
+    </p>
+
+    <form action="{{ url_for('explore_birds') }}" method="get" class="hero-search" role="search" aria-label="Search wild birds">
+      <label for="hero-q" class="sr-only">Search birds by common or scientific name</label>
+      <input id="hero-q" type="search" name="q" placeholder="Search by common or scientific name (e.g. Kingfisher, Falco)..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search
+      </button>
+    </form>
+
+    <div class="hero-cta-row">
+      <a href="{{ url_for('identify') }}" class="btn btn-cream btn-lg">
+        <i class="fa-solid fa-camera" aria-hidden="true"></i> Identify a Bird
+      </a>
+      <a href="{{ url_for('hotspots') }}" class="btn btn-outline-light btn-lg">
+        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Explore Hotspot Map
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Live Database Statistics Strip -->
+<section class="stats-strip" aria-label="Catalog highlights">
+  <div class="container">
+    <div class="stats-strip-grid">
+      <div class="stat-strip-item">
+        <div class="stat-strip-value" data-count="{{ stats.species_count }}">{{ stats.species_count }}</div>
+        <div class="stat-strip-label">Wild Bird Species Profiles*</div>
+      </div>
+      <div class="stat-strip-item">
+        <div class="stat-strip-value" data-count="{{ stats.family_count }}">{{ stats.family_count }}</div>
+        <div class="stat-strip-label">Distinct Bird Families</div>
+      </div>
+      <div class="stat-strip-item">
+        <div class="stat-strip-value" data-count="{{ stats.hotspot_count }}">{{ stats.hotspot_count }}</div>
+        <div class="stat-strip-label">Public Birding Hotspots*</div>
+      </div>
+      <div class="stat-strip-item">
+        <div class="stat-strip-value" data-count="{{ stats.migration_count }}">{{ stats.migration_count }}</div>
+        <div class="stat-strip-label">Seasonal Migration Guides*</div>
+      </div>
+    </div>
+    <p class="form-hint" style="text-align:right; margin: 0.45rem 0.25rem 0;">*Curated sample educational records stored in SQLite.</p>
+  </div>
+</section>
+
+<!-- Feature Highlights -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Built for Field Birders</span>
+        <h2 class="section-title">Everything you need for mindful birdwatching</h2>
+        <p class="section-subtitle">Thoughtfully crafted tools focused exclusively on wild birds, native habitats, and scientific transparency.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card card-hover feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i></div>
+        <h3>Image &amp; Call Identification</h3>
+        <p>Upload wild bird photos or call recordings with real pluggable AI provider integration. BirdBuddy never invents fake predictions when API keys are unconfigured.</p>
+        <a href="{{ url_for('identify') }}" class="feature-link">Open Identifier <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="card card-hover feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+        <h3>Rich Species Field Guide</h3>
+        <p>Search by common or scientific name and filter by habitat, family, size, conservation status, and migratory behavior with detailed species profiles.</p>
+        <a href="{{ url_for('explore_birds') }}" class="feature-link">Browse Species <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="card card-hover feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></div>
+        <h3>Sightings &amp; Life List</h3>
+        <p>Log field sightings with date, time, habitat, weather, and notes. Your personal life list automatically tracks every unique wild species you observe.</p>
+        <a href="{{ url_for('sightings') }}" class="feature-link">Record Sightings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="card card-hover feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></div>
+        <h3>Seasonal Migration Guide</h3>
+        <p>Explore spring, summer, autumn, and winter flyway patterns across key species, and save seasonal reminder preferences without misleading fake live feeds.</p>
+        <a href="{{ url_for('migration') }}" class="feature-link">View Migration <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="card card-hover feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
+        <h3>Interactive Hotspot Map</h3>
+        <p>Discover wetlands, coastal lagoons, alpine basins, and urban woodlands powered by Leaflet and OpenStreetMap using privacy-safe approximate coordinates.</p>
+        <a href="{{ url_for('hotspots') }}" class="feature-link">Open Map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="card card-hover feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+        <h3>Favourites &amp; Statistics</h3>
+        <p>Bookmark species you hope to spot next, inspect monthly sighting trends on your dashboard, and export your sighting journal cleanly to CSV anytime.</p>
+        <a href="{{ url_for('dashboard') }}" class="feature-link">Go to Dashboard <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Wild Birds -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker"><i class="fa-solid fa-crow" aria-hidden="true"></i> Featured Species</span>
+        <h2 class="section-title">Highlights from the wild bird catalog</h2>
+        <p class="section-subtitle">Curated sample profiles spanning wetlands, forests, grasslands, and mountain cliffs.</p>
+      </div>
+      <a href="{{ url_for('explore_birds') }}" class="btn btn-outline">
+        View All {{ stats.species_count }} Species <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-3">
+      {% for bird in featured_birds %}
+        {{ bird_card(bird, fav_ids) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Seasonal Migration Preview & Hotspots -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items: start; gap: 2rem;">
+      <div>
+        <span class="section-kicker"><i class="fa-solid fa-wind" aria-hidden="true"></i> Seasonal Patterns</span>
+        <h2 class="section-title">Follow the rhythm of migration</h2>
+        <p class="section-subtitle mb-3">Educational seasonal guidance explaining when migratory wild birds travel across major flyways. These are reference patterns rather than live radar feeds.</p>
+
+        <div class="grid" style="gap: 0.9rem;">
+          {% for mp in seasonal_preview %}
+            <a href="{{ url_for('bird_detail', slug=mp['slug']) }}" class="card card-hover" style="display:flex; align-items:center; gap: 1rem; padding: 0.85rem;">
+              <img src="{{ url_for('static', filename=mp['image_path']) }}" alt="{{ mp['common_name'] }}" style="width:78px; height:62px; border-radius: 10px; object-fit: cover; flex-shrink:0;" />
+              <div style="min-width:0; flex:1;">
+                <div class="flex-between" style="gap: 0.4rem;">
+                  <strong style="color: var(--forest-950);">{{ mp['common_name'] }}</strong>
+                  <span class="badge badge-habitat">{{ mp['season'] }}</span>
+                </div>
+                <div class="text-sm text-muted">{{ mp['movement_type'] }} &middot; {{ mp['peak_months'] }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+
+        <a href="{{ url_for('migration') }}" class="btn btn-primary mt-3">
+          Explore Migration Calendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div>
+        <span class="section-kicker"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Birdwatching Hotspots</span>
+        <h2 class="section-title">Explore public reserves &amp; wetlands</h2>
+        <p class="section-subtitle mb-3">Browse curated nature reserves with approximate public map markers and ethical visitor tips.</p>
+
+        <div class="grid" style="gap: 0.9rem;">
+          {% for spot in sample_hotspots %}
+            <div class="card card-hover" style="padding: 1.05rem 1.2rem;">
+              <div class="flex-between mb-1">
+                <strong style="color: var(--forest-950); font-size: 1rem;">{{ spot['name'] }}</strong>
+                <span class="badge badge-earth">{{ spot['habitat_type'] }}</span>
+              </div>
+              <div class="text-sm text-muted mb-1">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i> {{ spot['region'] }}, {{ spot['country'] }} &middot; Best: {{ spot['best_seasons'] }}
+              </div>
+              <p class="text-sm mb-0" style="color: var(--ink-muted);">{{ spot['description'] }}</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        <a href="{{ url_for('hotspots') }}" class="btn btn-outline mt-3">
+          <i class="fa-solid fa-map" aria-hidden="true"></i> Open Interactive Leaflet Map
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action Band -->
+<section class="section section-forest">
+  <div class="container" style="text-align: center; max-width: 720px;">
+    <span class="section-kicker"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Start Your Field Journal</span>
+    <h2 class="section-title">Ready to build your personal wild bird life list?</h2>
+    <p style="color: rgba(246, 242, 233, 0.86); margin-bottom: 1.8rem;">
+      Create a free local account to save favourite species, record detailed observations, export CSV logs, and set seasonal migration reminder preferences.
+    </p>
+    <div class="flex-row" style="justify-content: center;">
+      {% if current_user %}
+        <a href="{{ url_for('new_sighting') }}" class="btn btn-cream btn-lg">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Record a Sighting
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg">
+          Go to Dashboard
+        </a>
+      {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-cream btn-lg">
+          Create Free Account
+        </a>
+        <a href="{{ url_for('explore_birds') }}" class="btn btn-outline-light btn-lg">
+          Explore Catalog First
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

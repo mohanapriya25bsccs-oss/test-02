@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% from "_bird_card.html" import bird_card %}
+{% block title %}{{ bird['common_name'] }} – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="section-sm">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-2 text-sm text-muted">
+      <a href="{{ url_for('index') }}">Home</a> &nbsp;/&nbsp;
+      <a href="{{ url_for('explore_birds') }}">Explore Birds</a> &nbsp;/&nbsp;
+      <span>{{ bird['common_name'] }}</span>
+    </nav>
+
+    <div class="detail-hero">
+      <div>
+        <div class="detail-photo">
+          <img src="{{ url_for('static', filename=bird['image_path']) }}" alt="{{ bird['common_name'] }} ({{ bird['scientific_name'] }})" />
+        </div>
+        <p class="form-hint mt-1" style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+          <span><i class="fa-regular fa-image" aria-hidden="true"></i> {{ bird['image_credit'] }}</span>
+          {% if bird['is_sample'] %}<span class="badge badge-sample">Sample Record</span>{% endif %}
+        </p>
+      </div>
+
+      <div>
+        <div class="flex-row mb-1">
+          <span class="badge badge-{{ bird['status_code'] }}">
+            <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+            {{ bird['conservation_status'] }} ({{ bird['status_code'] }})
+          </span>
+          <span class="badge badge-habitat">{{ bird['habitat'] }}</span>
+          <span class="badge badge-earth">{{ bird['migratory_status'] }}</span>
+        </div>
+
+        <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.25rem;">{{ bird['common_name'] }}</h1>
+        <p class="bird-sci" style="font-size: 1.15rem; margin-bottom: 1.1rem;">{{ bird['scientific_name'] }} &middot; Family {{ bird['bird_family'] }} &middot; Order {{ bird['bird_order'] }}</p>
+
+        <p style="font-size: 1.02rem; color: var(--ink);">{{ bird['description'] }}</p>
+
+        <div class="flex-row mt-2 mb-3">
+          <a href="{{ url_for('new_sighting', bird=bird['slug']) }}" class="btn btn-primary">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Log a Sighting
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline {% if is_favourite %}is-fav{% endif %}"
+            data-fav-toggle="{{ bird['id'] }}"
+            data-fav-detail="1"
+            data-logged-in="{{ '1' if current_user else '0' }}"
+            data-login-url="{{ url_for('login', next=request.path) }}"
+            aria-pressed="{{ 'true' if is_favourite else 'false' }}"
+          >
+            <i class="{% if is_favourite %}fa-solid{% else %}fa-regular{% endif %} fa-heart" aria-hidden="true" style="{% if is_favourite %}color:#c24136;{% endif %}"></i>
+            <span>{% if is_favourite %}Saved to Favourites{% else %}Save Favourite{% endif %}</span>
+          </button>
+          {% if user_sighting_count > 0 %}
+            <span class="badge badge-habitat" style="padding: 0.45rem 0.8rem;">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Observed {{ user_sighting_count }}× by you
+            </span>
+          {% endif %}
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Size Category</div>
+            <div class="spec-val">{{ bird['size_category'] }} ({{ bird['length_cm'] }})</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Wingspan</div>
+            <div class="spec-val">{{ bird['wingspan_cm'] }}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Typical Weight</div>
+            <div class="spec-val">{{ bird['weight_g'] }}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Wild Lifespan</div>
+            <div class="spec-val">{{ bird['lifespan'] or 'Varies by population' }}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Primary Range</div>
+            <div class="spec-val">{{ bird['region_range'] }}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Peak Observation Window</div>
+            <div class="spec-val">{{ bird['peak_months'] }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-3 mt-4">
+      <div class="card card-body">
+        <h3 style="font-size: 1.2rem;"><i class="fa-solid fa-eye" style="color: var(--forest-600);" aria-hidden="true"></i> Field Marks</h3>
+        <p class="text-sm text-muted mb-0">{{ bird['field_marks'] }}</p>
+      </div>
+      <div class="card card-body">
+        <h3 style="font-size: 1.2rem;"><i class="fa-solid fa-utensils" style="color: var(--earth-600);" aria-hidden="true"></i> Diet &amp; Habitat</h3>
+        <p class="text-sm text-muted mb-1"><strong>Diet:</strong> {{ bird['diet'] }}</p>
+        <p class="text-sm text-muted mb-0"><strong>Also found in:</strong> {{ bird['secondary_habitats'] or bird['habitat'] }}</p>
+      </div>
+      <div class="card card-body">
+        <h3 style="font-size: 1.2rem;"><i class="fa-solid fa-volume-high" style="color: var(--forest-600);" aria-hidden="true"></i> Vocalization &amp; Behavior</h3>
+        <p class="text-sm text-muted mb-1"><strong>Call:</strong> {{ bird['call_description'] }}</p>
+        <p class="text-sm text-muted mb-0">{{ bird['behavior'] }}</p>
+      </div>
+    </div>
+
+    <div class="fact-box mt-3">
+      <h3 style="font-size: 1.15rem; margin-bottom: 0.35rem;">
+        <i class="fa-solid fa-sparkles" style="color: var(--forest-700);" aria-hidden="true"></i> Fascinating Field Fact
+      </h3>
+      <p class="mb-0" style="color: var(--forest-950);">{{ bird['interesting_facts'] }}</p>
+    </div>
+
+    {% if migrations %}
+      <div class="mt-4">
+        <h2 style="font-size: 1.55rem;" class="mb-2">Seasonal Migration Patterns</h2>
+        <div class="grid grid-2">
+          {% for mp in migrations %}
+            <div class="card card-body">
+              <div class="flex-between mb-1">
+                <span class="badge badge-habitat">{{ mp['season'] }}</span>
+                <span class="text-sm text-muted">{{ mp['peak_months'] }}</span>
+              </div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.25rem;">{{ mp['movement_type'] }}</h3>
+              <div class="text-sm text-muted mb-1"><strong>Flyway:</strong> {{ mp['flyway'] }}</div>
+              <p class="text-sm text-muted mb-1">{{ mp['region_summary'] }}</p>
+              <p class="form-hint mb-0"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ mp['guidance_notes'] }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if related_birds %}
+      <div class="mt-4">
+        <div class="flex-between mb-2">
+          <h2 style="font-size: 1.55rem; margin-bottom: 0;">Related Wild Birds</h2>
+          <a href="{{ url_for('explore_birds', habitat=bird['habitat']) }}" class="feature-link" style="margin-top:0;">
+            More in {{ bird['habitat'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="grid grid-3">
+          {% for rel in related_birds %}
+            {{ bird_card(rel, fav_ids) }}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

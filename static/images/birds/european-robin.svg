@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="European Robin (Erithacus rubecula) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-european-robin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eff0"/>
+      <stop offset="100%" stop-color="#f7f3e8"/>
+    </linearGradient>
+    <clipPath id="frame-european-robin">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-european-robin)">
+    <rect width="600" height="450" fill="url(#sky-european-robin)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#93aa8e" opacity="0.34"/>
+    
+          <!-- Mossy twig -->
+          <path d="M80 326 Q310 296 550 328" stroke="#664f3a" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <ellipse cx="165" cy="296" rx="34" ry="13" transform="rotate(-24 165 296)" fill="#4c7a4d"/>
+          <ellipse cx="458" cy="292" rx="30" ry="12" transform="rotate(20 458 292)" fill="#5c8a56"/>
+          <!-- Tail -->
+          <path d="M235 245 L170 218 L178 242 L238 265 Z" fill="#6f5a43"/>
+          <!-- Plump body -->
+          <ellipse cx="305" cy="238" rx="70" ry="60" fill="#7c6348"/>
+          <path d="M286 184 Q346 186 364 236 Q356 290 298 292 Q268 258 286 184 Z" fill="#f3eee4"/>
+          <!-- Signature orange breast & face -->
+          <path d="M300 174 Q366 164 378 212 Q370 264 316 254 Q292 222 300 174 Z" fill="#de6e2f"/>
+          <!-- Head -->
+          <circle cx="348" cy="166" r="35" fill="#7c6348"/>
+          <path d="M326 154 Q368 140 382 174 Q366 198 334 188 Z" fill="#de6e2f"/>
+          <circle cx="362" cy="160" r="6" fill="#171717"/><circle cx="364" cy="158" r="2" fill="#fff"/>
+          <path d="M380 162 L408 170 L380 176 Z" fill="#3a322d"/>
+          <!-- Slender legs -->
+          <path d="M294 294 L290 318 M322 294 L326 318" stroke="#7d6454" stroke-width="4" stroke-linecap="round"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">European Robin</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Erithacus rubecula · Field-Guide Plate</text>
+  </g>
+</svg>

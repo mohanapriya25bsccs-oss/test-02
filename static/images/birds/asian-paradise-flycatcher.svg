@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Asian Paradise Flycatcher (Terpsiphone paradisi) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-asian-paradise-flycatcher" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9ebe0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <clipPath id="frame-asian-paradise-flycatcher">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-asian-paradise-flycatcher)">
+    <rect width="600" height="450" fill="url(#sky-asian-paradise-flycatcher)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#567d62" opacity="0.34"/>
+    
+          <!-- Bamboo stalks -->
+          <line x1="110" y1="0" x2="110" y2="450" stroke="#3f6b4b" stroke-width="10"/>
+          <line x1="510" y1="0" x2="510" y2="450" stroke="#3f6b4b" stroke-width="8"/>
+          <path d="M120 198 Q265 186 430 202" stroke="#536b54" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <!-- Flowing silk white tail streamers -->
+          <path d="M280 218 C258 292 222 332 238 418" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M294 218 C298 298 334 340 318 426" stroke="#f0f2ee" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <!-- White body -->
+          <ellipse cx="300" cy="182" rx="44" ry="26" transform="rotate(-24 300 182)" fill="#fafbf8" stroke="#d5ddd6" stroke-width="1.5"/>
+          <path d="M268 188 Q296 172 322 184 Q298 206 270 200 Z" fill="#e6ebe6"/>
+          <!-- Glossy black crested head -->
+          <circle cx="332" cy="144" r="22" fill="#172024"/>
+          <path d="M312 134 L318 98 L342 128 Z" fill="#172024"/>
+          <!-- Cobalt eye-ring -->
+          <circle cx="338" cy="142" r="6" fill="#2c84d6"/>
+          <circle cx="338" cy="142" r="3" fill="#111"/>
+          <path d="M352 142 L382 148 L352 152 Z" fill="#5c9ed6"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Asian Paradise Flycatcher</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Terpsiphone paradisi · Field-Guide Plate</text>
+  </g>
+</svg>

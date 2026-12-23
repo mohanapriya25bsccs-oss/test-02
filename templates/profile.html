@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}My Profile – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-flex">
+    <div style="display:flex; align-items:center; gap: 1.1rem;">
+      <span class="user-avatar" style="width:62px; height:62px; font-size:1.55rem; background: var(--cream-50); color: var(--forest-900); border: 2px solid rgba(255,255,255,0.4);">
+        {{ current_user['full_name'][:1]|upper }}
+      </span>
+      <div>
+        <span class="section-kicker" style="margin-bottom:0.2rem;">{{ current_user['experience_level'] }} Birder</span>
+        <h1 style="margin-bottom: 0.2rem;">{{ current_user['full_name'] }}</h1>
+        <p class="text-sm" style="margin-bottom:0;">{{ current_user['email'] }}{% if current_user['preferred_region'] %} &middot; {{ current_user['preferred_region'] }}{% endif %}</p>
+      </div>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-cream">View Dashboard</a>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="kpi-grid mb-3">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Sightings Logged</div>
+          <div class="kpi-value">{{ stats.sightings }}</div>
+        </div>
+        <div class="kpi-icon"><i class="fa-solid fa-binoculars" aria-hidden="true"></i></div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Life List Species</div>
+          <div class="kpi-value">{{ stats.species }}</div>
+        </div>
+        <div class="kpi-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Favourites</div>
+          <div class="kpi-value">{{ stats.favourites }}</div>
+        </div>
+        <div class="kpi-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Migration Reminders</div>
+          <div class="kpi-value">{{ stats.alerts }}</div>
+        </div>
+        <div class="kpi-icon"><i class="fa-regular fa-bell" aria-hidden="true"></i></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="gap: 1.75rem; align-items: start;">
+      <!-- Edit Profile -->
+      <div class="card card-body">
+        <h2 style="font-size: 1.35rem;">Edit Profile Information</h2>
+        <form method="post" action="{{ url_for('profile') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="form-group">
+            <label for="prof-name">Full Name</label>
+            <input id="prof-name" type="text" name="full_name" value="{{ current_user['full_name'] }}" class="form-control" required minlength="2" maxlength="100" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prof-level">Experience Level</label>
+              <select id="prof-level" name="experience_level" class="form-control">
+                {% for lv in levels %}
+                  <option value="{{ lv }}" {% if current_user['experience_level'] == lv %}selected{% endif %}>{{ lv }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prof-region">Preferred Region</label>
+              <input id="prof-region" type="text" name="preferred_region" value="{{ current_user['preferred_region'] or '' }}" class="form-control" maxlength="100" placeholder="General region (no home address)" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prof-bio">Birdwatching Bio</label>
+            <textarea id="prof-bio" name="bio" class="form-control" maxlength="500" placeholder="Share your favourite habitats, optics, or birdwatching goals…">{{ current_user['bio'] or '' }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </form>
+      </div>
+
+      <!-- Change Password + Recent Activity -->
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div class="card card-body">
+          <h2 style="font-size: 1.35rem;">Change Password</h2>
+          <form method="post" action="{{ url_for('change_password') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="form-group">
+              <label for="cp-current">Current Password</label>
+              <input id="cp-current" type="password" name="current_password" class="form-control" required autocomplete="current-password" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cp-new">New Password</label>
+                <input id="cp-new" type="password" name="new_password" class="form-control" required minlength="8" autocomplete="new-password" />
+              </div>
+              <div class="form-group">
+                <label for="cp-confirm">Confirm New Password</label>
+                <input id="cp-confirm" type="password" name="confirm_password" class="form-control" required minlength="8" autocomplete="new-password" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-outline">Update Password</button>
+          </form>
+        </div>
+
+        <div class="card card-body">
+          <div class="flex-between mb-2">
+            <h2 style="font-size: 1.35rem; margin-bottom: 0;">Recent Activity</h2>
+            <a href="{{ url_for('sightings') }}" class="text-sm">All Sightings →</a>
+          </div>
+          {% if recent_activity %}
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.65rem;">
+              {% for act in recent_activity %}
+                <li style="padding-bottom:0.6rem; border-bottom:1px solid var(--cream-200); display:flex; justify-content:space-between; gap:0.75rem;">
+                  <div>
+                    {% if act['bird_slug'] %}
+                      <a href="{{ url_for('bird_detail', slug=act['bird_slug']) }}"><strong>{{ act['species_name'] }}</strong></a>
+                    {% else %}
+                      <strong>{{ act['species_name'] }}</strong>
+                    {% endif %}
+                    <div class="text-sm text-muted">{{ act['general_location'] }}</div>
+                  </div>
+                  <span class="text-sm text-muted" style="white-space:nowrap;">{{ act['observed_date'] }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="text-sm text-muted mb-0">No activity recorded yet. Start by logging a sighting or saving favourite species.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if alerts or ident_logs %}
+      <div class="grid grid-2 mt-4">
+        <div class="card card-body">
+          <div class="flex-between mb-2">
+            <h3 style="font-size: 1.2rem; margin-bottom:0;">Saved Migration Preferences</h3>
+            <a href="{{ url_for('migration') }}#alerts" class="text-sm">Manage →</a>
+          </div>
+          {% if alerts %}
+            {% for al in alerts %}
+              <div class="flex-between mb-1 text-sm">
+                <span><strong>{{ al['region'] }}</strong> ({{ al['habitat_focus'] }})</span>
+                <span class="badge badge-habitat">{{ al['season'] }}</span>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-sm text-muted mb-0">No migration preferences saved yet.</p>
+          {% endif %}
+        </div>
+
+        <div class="card card-body">
+          <div class="flex-between mb-2">
+            <h3 style="font-size: 1.2rem; margin-bottom:0;">Recent ID Attempts</h3>
+            <a href="{{ url_for('identify') }}" class="text-sm">Identify →</a>
+          </div>
+          {% if ident_logs %}
+            {% for log in ident_logs %}
+              <div class="flex-between mb-1 text-sm">
+                <span>{{ log['media_type']|title }}: {{ log['original_filename'] }}</span>
+                <span class="badge {% if log['status'] == 'completed' %}badge-LC{% elif log['status'] == 'provider_unconfigured' %}badge-VU{% else %}badge-EN{% endif %}">
+                  {{ log['status'] }}
+                </span>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-sm text-muted mb-0">No image or audio identification attempts yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

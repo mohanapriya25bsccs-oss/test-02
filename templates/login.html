@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Log In – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="container" style="display:flex; justify-content:center;">
+    <div class="auth-card">
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <span class="brand-mark" style="margin:0 auto 0.85rem; width:46px; height:46px; font-size:1.15rem;">
+          <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+        </span>
+        <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Welcome back</h1>
+        <p class="text-sm text-muted mb-0">Log in to access your sightings, life list, and favourites.</p>
+      </div>
+
+      {% if errors %}
+        <div class="alert alert-error mb-2" role="alert">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          <div>
+            {% for err in errors %}<div>{{ err }}</div>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('login') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input type="hidden" name="next" value="{{ next_url }}" />
+
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" type="email" name="email" value="{{ email }}" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg mt-1" style="width:100%;">
+          <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Log In
+        </button>
+      </form>
+
+      <p class="text-sm text-muted mt-3 mb-0" style="text-align:center;">
+        New to BirdBuddy? <a href="{{ url_for('register') }}"><strong>Create a free account</strong></a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

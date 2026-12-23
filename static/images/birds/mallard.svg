@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Mallard (Anas platyrhynchos) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-mallard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4f0ec"/>
+      <stop offset="100%" stop-color="#f7f4e9"/>
+    </linearGradient>
+    <clipPath id="frame-mallard">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-mallard)">
+    <rect width="600" height="450" fill="url(#sky-mallard)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#7c9b84" opacity="0.34"/>
+    
+          <!-- Calm water ripples -->
+          <rect x="0" y="295" width="600" height="155" fill="#6d9da3" opacity="0.65"/>
+          <path d="M90 342 Q180 335 270 342 M330 356 Q430 348 530 356 M160 388 Q290 380 420 388" stroke="#dfeceb" stroke-width="4" fill="none" opacity="0.65" stroke-linecap="round"/>
+          <!-- Drake body -->
+          <path d="M180 282 Q240 242 356 262 Q398 286 382 318 L188 318 Q166 300 180 282 Z" fill="#bfc8c6" stroke="#7d8987" stroke-width="1.6"/>
+          <path d="M312 260 Q368 258 386 312 L322 312 Z" fill="#6b3e2e"/>
+          <!-- Iridescent blue speculum patch -->
+          <path d="M236 286 L296 282 L286 304 L232 304 Z" fill="#2357a8" stroke="#eef2f2" stroke-width="2.5"/>
+          <!-- Curled black tail -->
+          <path d="M174 282 Q156 262 168 252 Q176 266 192 280 Z" fill="#1d2224"/>
+          <!-- White neck ring -->
+          <path d="M342 252 L386 248" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+          <!-- Glossy emerald head -->
+          <path d="M350 248 Q352 212 368 188" stroke="#185c3a" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <circle cx="378" cy="184" r="24" fill="#185c3a"/>
+          <circle cx="386" cy="180" r="4" fill="#111"/><circle cx="387" cy="179" r="1.4" fill="#fff"/>
+          <!-- Yellow bill -->
+          <path d="M396 178 Q444 184 440 198 L398 196 Z" fill="#e6b830" stroke="#a68018" stroke-width="1.4"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Mallard</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Anas platyrhynchos · Field-Guide Plate</text>
+  </g>
+</svg>

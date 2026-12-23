@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Indian Roller (Coracias benghalensis) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-indian-roller" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9f0f4"/>
+      <stop offset="100%" stop-color="#f6eedf"/>
+    </linearGradient>
+    <clipPath id="frame-indian-roller">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-indian-roller)">
+    <rect width="600" height="450" fill="url(#sky-indian-roller)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#9cae7e" opacity="0.34"/>
+    
+          <!-- Wooden perch -->
+          <path d="M110 326 Q310 302 520 322" stroke="#69513d" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <!-- Tail -->
+          <path d="M240 264 L164 358 L206 368 L266 280 Z" fill="#1c5fa8"/>
+          <path d="M178 342 L208 350 L196 368 L164 358 Z" fill="#2ea8d6"/>
+          <!-- Lilac-brown chest & electric blue wing -->
+          <ellipse cx="298" cy="240" rx="64" ry="52" transform="rotate(-18 298 240)" fill="#b2826c"/>
+          <path d="M248 246 Q278 212 318 228 Q296 292 238 274 Z" fill="#1d6fa5"/>
+          <path d="M250 246 Q278 228 308 244 Q292 266 244 264 Z" fill="#32b1d9"/>
+          <!-- Crown & head -->
+          <circle cx="348" cy="176" r="32" fill="#8f6b58"/>
+          <path d="M320 166 Q348 134 378 164 Q346 168 320 166 Z" fill="#299cc2"/>
+          <circle cx="360" cy="172" r="4.5" fill="#111"/><circle cx="361" cy="171" r="1.6" fill="#fff"/>
+          <!-- Stout dark bill -->
+          <path d="M376 170 L422 180 L376 186 Z" fill="#292421"/>
+          <path d="M286 284 L286 308 M316 280 L318 306" stroke="#85745e" stroke-width="4" stroke-linecap="round"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Indian Roller</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Coracias benghalensis · Field-Guide Plate</text>
+  </g>
+</svg>

@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}Identify Wild Birds – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-kicker"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Photo &amp; Sound Analysis</span>
+    <h1>Identify Wild Birds</h1>
+    <p>Upload a wild bird photograph or bird-call audio recording. BirdBuddy integrates with real AI recognition services and never fabricates identification results.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <!-- Provider Status Summary -->
+    <div class="notice-banner mb-3">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true" style="color: var(--earth-600); margin-top: 0.2rem;"></i>
+      <div style="flex:1;">
+        <div class="flex-between" style="gap: 0.75rem;">
+          <strong>Live AI Integration Status</strong>
+          <div class="flex-row">
+            <span class="status-pill {% if ai_status.image_configured %}status-pill-ready{% else %}status-pill-warn{% endif %}">
+              <i class="fa-solid {% if ai_status.image_configured %}fa-circle-check{% else %}fa-circle-pause{% endif %}" aria-hidden="true"></i>
+              Image: {{ ai_status.image_provider if ai_status.image_configured else 'Unconfigured' }}
+            </span>
+            <span class="status-pill {% if ai_status.audio_configured %}status-pill-ready{% else %}status-pill-warn{% endif %}">
+              <i class="fa-solid {% if ai_status.audio_configured %}fa-circle-check{% else %}fa-circle-pause{% endif %}" aria-hidden="true"></i>
+              Audio: {{ ai_status.audio_provider if ai_status.audio_configured else 'Unconfigured' }}
+            </span>
+          </div>
+        </div>
+        {% if not ai_status.image_configured or not ai_status.audio_configured %}
+          <p class="text-sm text-muted mb-0 mt-1">
+            Uploads are fully validated and securely handled, but live species predictions require API credentials in your local <code>.env</code> file (see <code>.env.example</code>). No fake species names will ever be returned.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-nav" role="tablist" aria-label="Identification method">
+      <button type="button" class="tab-btn {% if active_tab == 'image' %}active{% endif %}" data-tab-target="panel-image" role="tab" aria-selected="{{ 'true' if active_tab == 'image' else 'false' }}">
+        <i class="fa-solid fa-camera" aria-hidden="true"></i> Image Identification
+      </button>
+      <button type="button" class="tab-btn {% if active_tab == 'audio' %}active{% endif %}" data-tab-target="panel-audio" role="tab" aria-selected="{{ 'true' if active_tab == 'audio' else 'false' }}">
+        <i class="fa-solid fa-waveform-lines fa-microphone-lines" aria-hidden="true"></i> Audio Call Identification
+      </button>
+    </div>
+
+    <!-- Image Tab -->
+    <div id="panel-image" class="tab-panel {% if active_tab == 'image' %}active{% endif %}" role="tabpanel">
+      <div class="grid grid-2" style="gap: 1.75rem; align-items: start;">
+        <div class="card card-body">
+          <h2 style="font-size: 1.45rem;">Upload a Wild Bird Photograph</h2>
+          <p class="text-sm text-muted">Supported formats: JPG, PNG, WebP (up to 10 MB). Use clear daylight photos showing plumage, bill shape, and silhouette when possible.</p>
+
+          <form id="imageIdentifyForm" enctype="multipart/form-data">
+            <div class="dropzone" id="imageDropzone" tabindex="0" role="button" aria-label="Choose or drop a bird photograph">
+              <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></div>
+              <strong style="color: var(--forest-900); display:block; margin-bottom:0.25rem;">Drag &amp; drop your bird photo here</strong>
+              <span class="text-sm text-muted">or click to browse files from your device</span>
+              <input id="birdImageInput" name="bird_image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="sr-only" />
+            </div>
+
+            <div id="imagePreviewBox" class="preview-box" style="display:none;">
+              <img id="imagePreviewImg" src="" alt="Preview of uploaded wild bird photo" />
+              <div class="flex-between mt-1 text-sm text-muted">
+                <span id="imagePreviewName"></span>
+                <button type="button" id="clearImageBtn" class="btn btn-sm btn-outline">Remove</button>
+              </div>
+            </div>
+
+            <div id="imageUploadError" class="alert alert-error mt-2" style="display:none;"></div>
+
+            <button type="submit" id="imageSubmitBtn" class="btn btn-primary mt-3" style="width:100%;">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span>Analyze Bird Photograph</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card card-body" id="imageResultCard">
+          <h2 style="font-size: 1.45rem;">Identification Results</h2>
+          <div id="imageResultArea">
+            <div class="empty-state" style="border-style: solid; border-color: var(--cream-200); padding: 2.2rem 1.25rem;">
+              <div class="empty-state-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></div>
+              <h3 style="font-size: 1.15rem;">Ready to inspect your photo</h3>
+              <p class="text-sm text-muted mb-0">Upload an image on the left to validate it and query your configured AI provider.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Tab -->
+    <div id="panel-audio" class="tab-panel {% if active_tab == 'audio' %}active{% endif %}" role="tabpanel">
+      <div class="grid grid-2" style="gap: 1.75rem; align-items: start;">
+        <div class="card card-body">
+          <h2 style="font-size: 1.45rem;">Upload a Bird-Call Recording</h2>
+          <p class="text-sm text-muted">Supported formats: WAV, MP3, OGG, M4A, FLAC (up to 10 MB). Quiet recordings with minimal wind noise yield the best match accuracy.</p>
+
+          <form id="audioIdentifyForm" enctype="multipart/form-data">
+            <div class="dropzone" id="audioDropzone" tabindex="0" role="button" aria-label="Choose or drop a bird-call audio file">
+              <div class="dropzone-icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></div>
+              <strong style="color: var(--forest-900); display:block; margin-bottom:0.25rem;">Drag &amp; drop a bird-call recording</strong>
+              <span class="text-sm text-muted">or click to select WAV, MP3, OGG, M4A, or FLAC</span>
+              <input id="birdAudioInput" name="bird_audio" type="file" accept=".wav,.mp3,.ogg,.m4a,.flac,audio/*" class="sr-only" />
+            </div>
+
+            <div id="audioPreviewBox" class="preview-box" style="display:none;">
+              <audio id="audioPreviewPlayer" controls style="width:100%;"></audio>
+              <div class="flex-between mt-1 text-sm text-muted">
+                <span id="audioPreviewName"></span>
+                <button type="button" id="clearAudioBtn" class="btn btn-sm btn-outline">Remove</button>
+              </div>
+            </div>
+
+            <div id="audioUploadError" class="alert alert-error mt-2" style="display:none;"></div>
+
+            <button type="submit" id="audioSubmitBtn" class="btn btn-primary mt-3" style="width:100%;">
+              <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+              <span>Analyze Bird Call</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card card-body">
+          <h2 style="font-size: 1.45rem;">Call Recognition Results</h2>
+          <div id="audioResultArea">
+            <div class="empty-state" style="border-style: solid; border-color: var(--cream-200); padding: 2.2rem 1.25rem;">
+              <div class="empty-state-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></div>
+              <h3 style="font-size: 1.15rem;">Ready to inspect your audio</h3>
+              <p class="text-sm text-muted mb-0">Upload a recording to validate its audio format, preview playback, and query your configured BirdNET-compatible or Hugging Face endpoint.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Setup Guide Accordion + Manual Field-Mark Lookup -->
+    <div class="grid grid-2 mt-4" style="gap: 1.75rem; align-items: start;">
+      <div class="card card-body">
+        <h3 style="font-size: 1.25rem;"><i class="fa-solid fa-gear" style="color: var(--forest-700);" aria-hidden="true"></i> How to Connect a Real AI Provider</h3>
+        <p class="text-sm text-muted">BirdBuddy keeps API credentials strictly out of source code. To activate real predictions:</p>
+        <ol class="text-sm text-muted" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+          <li>Duplicate <code>BirdBuddy-Web/.env.example</code> to <code>BirdBuddy-Web/.env</code>.</li>
+          <li>For <strong>image ID</strong>, set <code>AI_IMAGE_PROVIDER</code> to <code>huggingface</code>, <code>gemini</code>, <code>openai</code>, or <code>inaturalist</code> and add its API key/token.</li>
+          <li>For <strong>audio ID</strong>, set <code>AI_AUDIO_PROVIDER=custom</code> with a running BirdNET-Analyzer API URL (<code>AUDIO_API_URL</code>), or use <code>huggingface</code> with an audio model.</li>
+          <li>Restart Flask — this page will automatically switch from <em>Unconfigured</em> to your active provider.</li>
+        </ol>
+      </div>
+
+      <div class="card card-body">
+        <h3 style="font-size: 1.25rem;"><i class="fa-solid fa-binoculars" style="color: var(--earth-600);" aria-hidden="true"></i> Try Manual Field-Mark Comparison</h3>
+        <p class="text-sm text-muted">While no external API key is connected, compare what you saw directly against our curated wild bird catalog.</p>
+        <form action="{{ url_for('explore_birds') }}" method="get" class="flex-row" style="flex-wrap: nowrap;">
+          <input type="search" name="q" class="form-control" placeholder="e.g. blue back, crest, white face..." aria-label="Search birds catalog" />
+          <button type="submit" class="btn btn-outline">Search</button>
+        </form>
+        <div class="flex-row mt-2">
+          {% for b in sample_birds[:6] %}
+            <a href="{{ url_for('bird_detail', slug=b['slug']) }}" class="badge badge-habitat">{{ b['common_name'] }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if current_user and logs %}
+      <div class="mt-4">
+        <h2 style="font-size: 1.45rem;" class="mb-2">Your Recent Identification Attempts</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>File</th>
+                <th>Provider</th>
+                <th>Status</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for log in logs %}
+                <tr>
+                  <td>{{ log['created_at'][:16] }}</td>
+                  <td><span class="badge badge-earth">{{ log['media_type']|title }}</span></td>
+                  <td>{{ log['original_filename'] }}</td>
+                  <td>{{ log['provider'] }}</td>
+                  <td>
+                    {% if log['status'] == 'completed' %}
+                      <span class="badge badge-LC">Completed</span>
+                    {% elif log['status'] == 'provider_unconfigured' %}
+                      <span class="badge badge-VU">Unconfigured</span>
+                    {% else %}
+                      <span class="badge badge-EN">Error</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-sm text-muted">{{ log['summary_message'][:120] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

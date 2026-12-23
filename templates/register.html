@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Sign Up – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="container" style="display:flex; justify-content:center;">
+    <div class="auth-card" style="max-width: 540px;">
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <span class="brand-mark" style="margin:0 auto 0.85rem; width:46px; height:46px; font-size:1.15rem;">
+          <i class="fa-solid fa-binoculars" aria-hidden="true"></i>
+        </span>
+        <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Create your BirdBuddy account</h1>
+        <p class="text-sm text-muted mb-0">Start recording wild bird sightings and growing your personal life list.</p>
+      </div>
+
+      {% if errors %}
+        <div class="alert alert-error mb-2" role="alert">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true" style="margin-top:0.15rem;"></i>
+          <div>
+            {% for err in errors %}<div>{{ err }}</div>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('register') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" name="full_name" value="{{ values.get('full_name', '') }}" class="form-control" placeholder="e.g. Aarav Nair" autocomplete="name" required minlength="2" maxlength="100" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" name="email" value="{{ values.get('email', '') }}" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="reg-level">Experience Level</label>
+            <select id="reg-level" name="experience_level" class="form-control">
+              {% for lv in levels %}
+                <option value="{{ lv }}" {% if values.get('experience_level', 'Beginner') == lv %}selected{% endif %}>{{ lv }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-region">Preferred Region (optional)</label>
+            <input id="reg-region" type="text" name="preferred_region" value="{{ values.get('preferred_region', '') }}" maxlength="100" class="form-control" placeholder="e.g. Kerala, UK, Midwest" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" name="password" class="form-control" placeholder="Min. 8 chars (letter + number)" autocomplete="new-password" required minlength="8" />
+            <div class="strength-meter" aria-hidden="true"><div class="strength-meter-bar" id="pwStrengthBar"></div></div>
+            <span class="form-hint" id="pwStrengthLabel">Use at least 8 characters with letters and numbers.</span>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <input id="reg-confirm" type="password" name="confirm_password" class="form-control" placeholder="Re-enter password" autocomplete="new-password" required minlength="8" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg mt-1" style="width:100%;">
+          <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create Account
+        </button>
+      </form>
+
+      <p class="text-sm text-muted mt-3 mb-0" style="text-align:center;">
+        Already have an account? <a href="{{ url_for('login') }}"><strong>Log in</strong></a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

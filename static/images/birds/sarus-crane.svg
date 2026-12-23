@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Sarus Crane (Antigone antigone) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-sarus-crane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9f1ec"/>
+      <stop offset="100%" stop-color="#f6f0e2"/>
+    </linearGradient>
+    <clipPath id="frame-sarus-crane">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-sarus-crane)">
+    <rect width="600" height="450" fill="url(#sky-sarus-crane)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#7d9c82" opacity="0.34"/>
+    
+          <!-- Reeds -->
+          <path d="M90 450 Q105 320 96 240 M115 450 Q125 340 132 270 M540 450 Q525 330 538 250 M565 450 Q552 360 546 290" stroke="#3f664b" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- Distant Crane -->
+          <g transform="translate(385,205) scale(0.7)" opacity="0.72">
+            <line x1="25" y1="165" x2="22" y2="255" stroke="#c87e85" stroke-width="4"/>
+            <line x1="42" y1="165" x2="50" y2="255" stroke="#c87e85" stroke-width="4"/>
+            <ellipse cx="38" cy="145" rx="44" ry="26" fill="#c7d0d1"/>
+            <path d="M68 135 Q85 95 72 58 Q68 42 52 46" stroke="#b9c3c5" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="53" cy="46" r="10" fill="#be3d3d"/>
+            <path d="M44 46 L22 51 L45 52 Z" fill="#c9bfa5"/>
+          </g>
+          <!-- Main Crane -->
+          <line x1="255" y1="305" x2="245" y2="418" stroke="#cc7b82" stroke-width="6" stroke-linecap="round"/>
+          <line x1="286" y1="305" x2="298" y2="418" stroke="#cc7b82" stroke-width="6" stroke-linecap="round"/>
+          <path d="M210 278 Q262 232 332 260 Q365 280 350 308 Q285 336 228 310 Q198 296 210 278 Z" fill="#d3dadb" stroke="#8b999c" stroke-width="2"/>
+          <path d="M215 282 Q245 302 222 334 Q195 316 205 292 Z" fill="#aebabb"/>
+          <path d="M322 262 Q352 215 338 158 Q332 135 318 128" stroke="#d3dadb" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M335 162 Q331 138 317 129" stroke="#c0392b" stroke-width="19" fill="none" stroke-linecap="round"/>
+          <circle cx="315" cy="126" r="15" fill="#c0392b"/>
+          <circle cx="310" cy="123" r="6" fill="#d8e0e0"/>
+          <circle cx="309" cy="123" r="2.6" fill="#1e2420"/>
+          <path d="M300 124 L256 135 L302 134 Z" fill="#c9ba96" stroke="#8f8265" stroke-width="1.2"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Sarus Crane</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Antigone antigone · Field-Guide Plate</text>
+  </g>
+</svg>

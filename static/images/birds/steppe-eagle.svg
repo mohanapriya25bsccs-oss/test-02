@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Steppe Eagle (Aquila nipalensis) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-steppe-eagle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eaee"/>
+      <stop offset="100%" stop-color="#f2e7d6"/>
+    </linearGradient>
+    <clipPath id="frame-steppe-eagle">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-steppe-eagle)">
+    <rect width="600" height="450" fill="url(#sky-steppe-eagle)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#9e8e73" opacity="0.34"/>
+    
+          <!-- Mountain ridges -->
+          <path d="M0 360 L145 245 L290 330 L455 210 L600 300 L600 450 L0 450 Z" fill="#827864" opacity="0.45"/>
+          <path d="M0 390 L210 315 L390 385 L600 315 L600 450 L0 450 Z" fill="#5e5c45" opacity="0.48"/>
+          <!-- Soaring broad wings -->
+          <path d="M300 218 Q210 148 72 142 L68 158 L98 164 L78 176 L112 182 L98 196 L216 232 Z" fill="#4f3b2b"/>
+          <path d="M300 218 Q390 148 528 142 L532 158 L502 164 L522 176 L488 182 L502 196 L384 232 Z" fill="#4f3b2b"/>
+          <!-- Pale juvenile trailing band -->
+          <path d="M126 196 Q204 202 270 220" stroke="#ccb798" stroke-width="5" fill="none" opacity="0.72"/>
+          <path d="M474 196 Q396 202 330 220" stroke="#ccb798" stroke-width="5" fill="none" opacity="0.72"/>
+          <!-- Body & rounded tail -->
+          <ellipse cx="300" cy="222" rx="34" ry="54" fill="#3e2d20"/>
+          <path d="M276 268 L268 312 Q300 326 332 312 L324 268 Z" fill="#3b2a1e"/>
+          <!-- Head & wide yellow gape -->
+          <circle cx="300" cy="176" r="18" fill="#473425"/>
+          <path d="M294 166 L300 152 L306 166 Z" fill="#e6b922"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Steppe Eagle</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Aquila nipalensis · Field-Guide Plate</text>
+  </g>
+</svg>

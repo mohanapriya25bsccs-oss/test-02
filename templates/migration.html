@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Seasonal Migration – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> Flyways &amp; Seasons</span>
+    <h1>Seasonal Bird Migration</h1>
+    <p>Learn when and why migratory wild birds travel across major flyways during spring, summer, autumn, and winter.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="notice-banner mb-3">
+      <i class="fa-solid fa-circle-info" aria-hidden="true" style="color: var(--earth-600); margin-top: 0.2rem;"></i>
+      <div>
+        <strong>Educational Guidance Notice:</strong> The migration schedules and alert preferences on this page represent <em>curated seasonal patterns</em> stored in SQLite for learning and trip planning. BirdBuddy does <strong>not</strong> display live radar or real-time migration event alerts.
+      </div>
+    </div>
+
+    <!-- Season Selector Tabs -->
+    <div class="season-tabs" role="navigation" aria-label="Filter migration patterns by season">
+      <a href="{{ url_for('migration') }}" class="season-chip {% if not selected_season %}active{% endif %}">
+        <i class="fa-solid fa-globe" aria-hidden="true"></i> All Seasons
+      </a>
+      {% set season_icons = {'Spring': 'fa-seedling', 'Summer': 'fa-sun', 'Autumn': 'fa-leaf', 'Winter': 'fa-snowflake'} %}
+      {% for s in seasons %}
+        <a href="{{ url_for('migration', season=s) }}" class="season-chip {% if selected_season == s %}active{% endif %}">
+          <i class="fa-solid {{ season_icons[s] }}" aria-hidden="true"></i>
+          {{ s }} ({{ season_counts.get(s, 0) }})
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Migration Pattern Cards -->
+    <div class="grid grid-2 mb-4">
+      {% for mp in patterns %}
+        {% set active_nums = mp['active_month_nums'].split(',') %}
+        <article class="card card-hover card-body reveal">
+          <div style="display:flex; gap: 1rem; align-items: flex-start;">
+            <a href="{{ url_for('bird_detail', slug=mp['slug']) }}" style="flex-shrink:0;">
+              <img src="{{ url_for('static', filename=mp['image_path']) }}" alt="{{ mp['common_name'] }}" style="width:94px; height:74px; border-radius:10px; object-fit:cover;" loading="lazy" />
+            </a>
+            <div style="flex:1; min-width:0;">
+              <div class="flex-between mb-1">
+                <span class="badge badge-habitat">{{ mp['season'] }}</span>
+                <span class="badge badge-{{ mp['status_code'] }}">{{ mp['status_code'] }}</span>
+              </div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.1rem;">
+                <a href="{{ url_for('bird_detail', slug=mp['slug']) }}" style="color: var(--forest-950);">{{ mp['common_name'] }}</a>
+              </h3>
+              <div class="text-sm" style="font-style:italic; color: var(--ink-soft);">{{ mp['scientific_name'] }} &middot; {{ mp['movement_type'] }}</div>
+            </div>
+          </div>
+
+          <div class="mt-2 text-sm text-muted">
+            <div class="mb-1"><strong>Flyway:</strong> {{ mp['flyway'] }}</div>
+            <p class="mb-1">{{ mp['region_summary'] }}</p>
+            <div class="form-hint"><i class="fa-regular fa-compass" aria-hidden="true"></i> {{ mp['guidance_notes'] }}</div>
+          </div>
+
+          <!-- 12-Month Visual Timeline -->
+          <div class="mt-2">
+            <div class="flex-between text-sm">
+              <strong style="color: var(--forest-900); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em;">Typical Active Window</strong>
+              <span class="text-muted">{{ mp['peak_months'] }}</span>
+            </div>
+            <div class="month-dots" aria-label="Active months: {{ mp['peak_months'] }}">
+              {% for m in month_labels %}
+                <span class="month-dot {% if (loop.index|string) in active_nums %}active{% endif %}">{{ m[0] }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Seasonal Alert Preferences Section (Task 18) -->
+    <section id="alerts" class="card card-body" style="background: linear-gradient(145deg, var(--white), var(--forest-50));">
+      <div class="grid grid-2" style="gap: 2rem; align-items: start;">
+        <div>
+          <span class="section-kicker"><i class="fa-regular fa-bell" aria-hidden="true"></i> Seasonal Reminders</span>
+          <h2 style="font-size: 1.55rem;">Save Migration Alert Preferences</h2>
+          <p class="text-sm text-muted">
+            Record which regions, seasons, and habitats you want to keep track of during annual migration windows. Note: preferences are stored in your SQLite account as seasonal planning reminders — live email/SMS/radar notifications are <strong>not</strong> active in this local demonstration.
+          </p>
+
+          {% if current_user %}
+            <form action="{{ url_for('add_migration_alert') }}" method="post" class="mt-2">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <div class="form-group">
+                <label for="alert-region">Region or Flyway Area</label>
+                <input id="alert-region" type="text" name="region" required minlength="2" maxlength="100" class="form-control" placeholder="e.g. Western India Wetlands, North Atlantic Coast" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="alert-season">Preferred Season</label>
+                  <select id="alert-season" name="season" class="form-control">
+                    <option value="All Seasons">All Seasons</option>
+                    {% for s in seasons %}
+                      <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="alert-habitat">Habitat Focus</label>
+                  <select id="alert-habitat" name="habitat_focus" class="form-control">
+                    <option value="All Habitats">All Habitats</option>
+                    {% for h in habitats %}
+                      <option value="{{ h }}">{{ h }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-regular fa-bookmark" aria-hidden="true"></i> Save Seasonal Reminder
+              </button>
+            </form>
+          {% else %}
+            <div class="alert alert-info mt-2">
+              <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+              <span><a href="{{ url_for('login', next=url_for('migration') + '#alerts') }}"><strong>Log in</strong></a> or <a href="{{ url_for('register') }}"><strong>create an account</strong></a> to save your seasonal migration preferences.</span>
+            </div>
+          {% endif %}
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.2rem;">Your Saved Preferences</h3>
+          {% if current_user and alerts %}
+            <div class="grid" style="gap: 0.7rem;">
+              {% for al in alerts %}
+                <div class="card" style="padding: 0.9rem 1rem; display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+                  <div>
+                    <strong style="color: var(--forest-950);">{{ al['region'] }}</strong>
+                    <div class="flex-row mt-1">
+                      <span class="badge badge-habitat">{{ al['season'] }}</span>
+                      <span class="badge badge-earth">{{ al['habitat_focus'] }}</span>
+                    </div>
+                  </div>
+                  <form action="{{ url_for('delete_migration_alert', alert_id=al['id']) }}" method="post" style="margin:0;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <button type="submit" class="btn btn-sm btn-outline" aria-label="Remove preference for {{ al['region'] }}" style="color:#a13218;">
+                      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </form>
+                </div>
+              {% endfor %}
+            </div>
+          {% elif current_user %}
+            <p class="text-sm text-muted">No seasonal migration preferences saved yet. Add a region on the left to start organizing your birding calendar.</p>
+          {% else %}
+            <p class="text-sm text-muted">Sign in to manage personal migration season reminders tied to your preferred birding regions.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

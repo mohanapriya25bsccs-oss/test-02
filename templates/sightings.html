@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}My Sightings – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-flex">
+    <div>
+      <span class="section-kicker"><i class="fa-solid fa-book" aria-hidden="true"></i> Bird Sighting Journal</span>
+      <h1>My Sightings</h1>
+      <p>Review, search, organize, edit, and export every wild bird observation you have recorded.</p>
+    </div>
+    <div class="flex-row">
+      <a href="{{ url_for('export_sightings_csv') }}" class="btn btn-outline-light">
+        <i class="fa-solid fa-file-csv" aria-hidden="true"></i> Export CSV
+      </a>
+      <a href="{{ url_for('new_sighting') }}" class="btn btn-cream">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Record Sighting
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <form method="get" action="{{ url_for('sightings') }}" class="filter-panel">
+      <input type="hidden" name="view" value="{{ filters.view }}" />
+      <div class="form-row-3" style="align-items: end;">
+        <div class="filter-field">
+          <label for="s-q">Search Notes, Species, or Location</label>
+          <input id="s-q" type="search" name="q" value="{{ filters.q }}" class="form-control" placeholder="e.g. Kingfisher, wetland, sunrise..." />
+        </div>
+        <div class="filter-field">
+          <label for="s-from">From Date</label>
+          <input id="s-from" type="date" name="from" value="{{ filters.from }}" class="form-control" />
+        </div>
+        <div class="filter-field">
+          <label for="s-to">To Date</label>
+          <input id="s-to" type="date" name="to" value="{{ filters.to }}" class="form-control" />
+        </div>
+      </div>
+      <div class="flex-between mt-2" style="padding-top: 0.75rem; border-top: 1px solid var(--cream-200);">
+        <div class="view-toggle" role="group" aria-label="Switch sightings layout">
+          <a href="{{ url_for('sightings', q=filters.q, from=filters.from, to=filters.to, view='card') }}" class="{% if filters.view == 'card' %}active{% endif %}">
+            <i class="fa-solid fa-grip" aria-hidden="true"></i> Card View
+          </a>
+          <a href="{{ url_for('sightings', q=filters.q, from=filters.from, to=filters.to, view='list') }}" class="{% if filters.view == 'list' %}active{% endif %}">
+            <i class="fa-solid fa-list" aria-hidden="true"></i> List View
+          </a>
+        </div>
+        <div class="flex-row">
+          <a href="{{ url_for('sightings', view=filters.view) }}" class="btn btn-sm btn-outline">Clear</a>
+          <button type="submit" class="btn btn-sm btn-primary">Filter Sightings</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="results-bar">
+      <span>Showing <strong>{{ sightings|length }}</strong> sighting record(s).</span>
+      <a href="{{ url_for('life_list') }}" class="feature-link" style="margin-top:0;">View Unique Life List <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    {% if sightings %}
+      {% if filters.view == 'list' %}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Species</th>
+                <th>Date &amp; Time</th>
+                <th>General Location</th>
+                <th>Count</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in sightings %}
+                <tr>
+                  <td>
+                    <div class="flex-row" style="flex-wrap: nowrap;">
+                      {% if s['image_path'] %}
+                        <img src="{{ url_for('static', filename=s['image_path']) }}" alt="" class="sighting-thumb" />
+                      {% endif %}
+                      <div>
+                        {% if s['bird_slug'] %}
+                          <a href="{{ url_for('bird_detail', slug=s['bird_slug']) }}"><strong>{{ s['common_name'] }}</strong></a>
+                          <div class="text-sm" style="font-style:italic; color: var(--ink-soft);">{{ s['scientific_name'] }}</div>
+                        {% else %}
+                          <strong>{{ s['custom_species_name'] }}</strong>
+                          <div class="text-sm text-muted">Unlisted species</div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </td>
+                  <td style="white-space: nowrap;">
+                    {{ s['observed_date'] }}
+                    {% if s['observed_time'] %}<div class="text-sm text-muted">{{ s['observed_time'] }}</div>{% endif %}
+                  </td>
+                  <td>
+                    {{ s['general_location'] }}
+                    {% if s['habitat_observed'] %}<div><span class="badge badge-habitat">{{ s['habitat_observed'] }}</span></div>{% endif %}
+                  </td>
+                  <td><strong>{{ s['individual_count'] }}</strong></td>
+                  <td class="text-sm text-muted" style="max-width: 240px;">{{ s['notes'][:100] }}{% if s['notes']|length > 100 %}…{% endif %}</td>
+                  <td style="white-space: nowrap;">
+                    <a href="{{ url_for('edit_sighting', sighting_id=s['id']) }}" class="btn btn-sm btn-outline" aria-label="Edit sighting">
+                      <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                    </a>
+                    <form action="{{ url_for('delete_sighting', sighting_id=s['id']) }}" method="post" style="display:inline;" data-confirm="Delete this sighting from your journal?">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button type="submit" class="btn btn-sm btn-outline" style="color:#a13218; border-color:#e8c4ba;" aria-label="Delete sighting">
+                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="grid grid-3">
+          {% for s in sightings %}
+            <article class="card card-hover bird-card reveal">
+              {% if s['image_path'] %}
+                <div class="bird-card-media" style="aspect-ratio: 16 / 10;">
+                  <img src="{{ url_for('static', filename=s['image_path']) }}" alt="{{ s['common_name'] }}" loading="lazy" />
+                  <div class="bird-card-badges">
+                    <span class="badge badge-habitat">{{ s['observed_date'] }}</span>
+                    {% if s['individual_count'] > 1 %}
+                      <span class="badge badge-earth">×{{ s['individual_count'] }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endif %}
+              <div class="bird-card-body">
+                {% if not s['image_path'] %}
+                  <div class="flex-row mb-1">
+                    <span class="badge badge-habitat">{{ s['observed_date'] }}</span>
+                    <span class="badge badge-earth">×{{ s['individual_count'] }}</span>
+                  </div>
+                {% endif %}
+                <h3 class="bird-card-title">
+                  {% if s['bird_slug'] %}
+                    <a href="{{ url_for('bird_detail', slug=s['bird_slug']) }}">{{ s['common_name'] }}</a>
+                  {% else %}
+                    {{ s['custom_species_name'] }}
+                  {% endif %}
+                </h3>
+                {% if s['scientific_name'] %}
+                  <div class="bird-sci">{{ s['scientific_name'] }}</div>
+                {% else %}
+                  <div class="text-sm text-muted mb-1">Unlisted wild species</div>
+                {% endif %}
+                <div class="text-sm text-muted mb-1">
+                  <i class="fa-solid fa-location-dot" style="color: var(--forest-600);" aria-hidden="true"></i>
+                  {{ s['general_location'] }}
+                </div>
+                {% if s['observed_time'] or s['weather_conditions'] %}
+                  <div class="text-sm text-muted mb-1">
+                    {% if s['observed_time'] %}<i class="fa-regular fa-clock" aria-hidden="true"></i> {{ s['observed_time'] }}{% endif %}
+                    {% if s['observed_time'] and s['weather_conditions'] %} &middot; {% endif %}
+                    {% if s['weather_conditions'] %}<i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> {{ s['weather_conditions'] }}{% endif %}
+                  </div>
+                {% endif %}
+                {% if s['notes'] %}
+                  <p class="text-sm text-muted mt-1 mb-2">{{ s['notes'][:120] }}{% if s['notes']|length > 120 %}…{% endif %}</p>
+                {% endif %}
+                <div class="bird-card-footer">
+                  <a href="{{ url_for('edit_sighting', sighting_id=s['id']) }}" class="btn btn-sm btn-outline">
+                    <i class="fa-solid fa-pen" aria-hidden="true"></i> Edit
+                  </a>
+                  <form action="{{ url_for('delete_sighting', sighting_id=s['id']) }}" method="post" style="margin:0;" data-confirm="Delete this sighting from your journal?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <button type="submit" class="btn btn-sm btn-outline" style="color:#a13218; border-color:#e8c4ba;">
+                      <i class="fa-solid fa-trash" aria-hidden="true"></i> Delete
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-binoculars" aria-hidden="true"></i></div>
+        <h3>No sightings recorded yet</h3>
+        <p class="text-muted">Start logging wild birds you observe in nature reserves, lakes, forests, or parks.</p>
+        <a href="{{ url_for('new_sighting') }}" class="btn btn-primary mt-1">+ Record Your First Sighting</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

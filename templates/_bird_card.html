@@ -1,0 +1,47 @@
+{% macro bird_card(bird, fav_ids) %}
+<article class="card card-hover bird-card reveal">
+  <div class="bird-card-media">
+    <a href="{{ url_for('bird_detail', slug=bird['slug']) }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ url_for('static', filename=bird['image_path']) }}" alt="{{ bird['common_name'] }} ({{ bird['scientific_name'] }}) in wild habitat" loading="lazy" />
+    </a>
+    <div class="bird-card-badges">
+      <span class="badge badge-{{ bird['status_code'] }}" title="Conservation Status: {{ bird['conservation_status'] }}">
+        {{ bird['status_code'] }}
+      </span>
+      {% if bird['is_sample'] %}
+        <span class="badge badge-sample" title="Curated educational sample species record">Sample</span>
+      {% endif %}
+    </div>
+    <button
+      type="button"
+      class="fav-btn {% if bird['id'] in fav_ids %}is-fav{% endif %}"
+      data-fav-toggle="{{ bird['id'] }}"
+      data-logged-in="{{ '1' if current_user else '0' }}"
+      data-login-url="{{ url_for('login', next=request.path) }}"
+      aria-label="{% if bird['id'] in fav_ids %}Remove {{ bird['common_name'] }} from favourites{% else %}Save {{ bird['common_name'] }} to favourites{% endif %}"
+      aria-pressed="{{ 'true' if bird['id'] in fav_ids else 'false' }}"
+    >
+      <i class="{% if bird['id'] in fav_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="bird-card-body">
+    <h3 class="bird-card-title">
+      <a href="{{ url_for('bird_detail', slug=bird['slug']) }}">{{ bird['common_name'] }}</a>
+    </h3>
+    <div class="bird-sci">{{ bird['scientific_name'] }}</div>
+    <div class="bird-meta-row">
+      <span class="badge badge-habitat">
+        <i class="fa-solid fa-tree" aria-hidden="true"></i> {{ bird['habitat'] }}
+      </span>
+      <span class="badge badge-earth">{{ bird['size_category'] }}</span>
+      <span class="badge badge-earth">{{ bird['bird_family'] }}</span>
+    </div>
+    <div class="bird-card-footer">
+      <span class="text-muted"><i class="fa-solid fa-compass" aria-hidden="true"></i> {{ bird['migratory_status'] }}</span>
+      <a href="{{ url_for('bird_detail', slug=bird['slug']) }}" class="feature-link" style="margin-top:0;">
+        Profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</article>
+{% endmacro %}

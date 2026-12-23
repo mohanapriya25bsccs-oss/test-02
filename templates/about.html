@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}About – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-kicker"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Our Mission</span>
+    <h1>About BirdBuddy</h1>
+    <p>An educational, privacy-first birdwatching companion built exclusively for wild birds, natural habitats, and conservation awareness.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap: 2rem; align-items: start;">
+      <div class="card card-body">
+        <h2 style="font-size: 1.55rem;">Wild Birds Only — Never Pet Management</h2>
+        <p class="text-muted">
+          BirdBuddy is dedicated entirely to free-living wild birds in wetlands, forests, grasslands, mountain ridges, coastlines, and public urban parks. It encourages quiet, ethical observation that respects nesting areas and natural wildlife behavior.
+        </p>
+        <p class="text-muted mb-0">
+          Whether you are a beginner spotting your first kingfisher or a student building a structured life list for a field study, BirdBuddy pairs clean visual design with a genuine SQLite-backed journal and Flask web architecture.
+        </p>
+      </div>
+
+      <div class="card card-body">
+        <h2 style="font-size: 1.55rem;">Transparency &amp; Integrity Principles</h2>
+        <ul class="text-muted" style="padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 0;">
+          <li><strong>No fake AI results:</strong> Image and audio endpoints connect only to real configured providers (Hugging Face, Gemini, OpenAI, iNaturalist, or custom BirdNET-compatible APIs). When unconfigured, BirdBuddy honestly states that no service is connected.</li>
+          <li><strong>No fabricated live alerts:</strong> Migration schedules represent curated educational seasonal patterns, not fake live radar or real-time push feeds.</li>
+          <li><strong>Privacy-safe mapping:</strong> Birdwatching locations use approximate public reserve coordinates. Device location is requested only after explicit permission and rounded so exact home coordinates are never exposed.</li>
+          <li><strong>Clear sample data labels:</strong> Seeded catalog entries ({{ counts.birds }} species, {{ counts.hotspots }} hotspots, {{ counts.migrations }} migration guides) are visibly tagged as sample educational records.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-3 mt-4">
+      <div class="card card-body">
+        <div class="feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+        <h3>Technology Stack</h3>
+        <p class="text-sm text-muted mb-0">
+          HTML5, CSS3, Vanilla JavaScript, Python Flask, SQLite with foreign keys, Werkzeug password hashing, Pillow image verification, Leaflet.js with OpenStreetMap, and Font Awesome icons.
+        </p>
+      </div>
+
+      <div class="card card-body">
+        <div class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+        <h3>Security Practices</h3>
+        <p class="text-sm text-muted mb-0">
+          Per-session CSRF protection, parameterized SQL queries, salted password hashing, magic-byte &amp; Pillow upload validation, UUID filenames, CSV formula-injection neutralization, and environment-based secrets.
+        </p>
+      </div>
+
+      <div class="card card-body">
+        <div class="feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
+        <h3>Current AI Integration Status</h3>
+        <p class="text-sm text-muted mb-1">
+          Image Provider:
+          {% if ai_status.image_configured %}
+            <span class="status-pill status-pill-ready"><i class="fa-solid fa-check"></i> {{ ai_status.image_provider }}</span>
+          {% else %}
+            <span class="status-pill status-pill-warn"><i class="fa-solid fa-gear"></i> Not Configured</span>
+          {% endif %}
+        </p>
+        <p class="text-sm text-muted mb-0">
+          Audio Provider:
+          {% if ai_status.audio_configured %}
+            <span class="status-pill status-pill-ready"><i class="fa-solid fa-check"></i> {{ ai_status.audio_provider }}</span>
+          {% else %}
+            <span class="status-pill status-pill-warn"><i class="fa-solid fa-gear"></i> Not Configured</span>
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="notice-banner mt-4">
+      <i class="fa-solid fa-seedling" aria-hidden="true" style="color: var(--earth-600); margin-top: 0.2rem;"></i>
+      <div>
+        <strong>Field Ethics Reminder:</strong> Always observe wild birds from a safe distance, keep voices low, avoid playing distress or loud territorial calls near nests, stay on designated trails, and leave every wetland and woodland undisturbed.
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

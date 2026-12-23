@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Personal Life List – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-flex">
+    <div>
+      <span class="section-kicker"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Unique Species Observed</span>
+      <h1>Personal Life List</h1>
+      <p>Automatically compiled from your SQLite sighting journal — every unique wild bird species you have ever spotted.</p>
+    </div>
+    <div class="flex-row no-print">
+      <button type="button" class="btn btn-outline-light" onclick="window.print()">
+        <i class="fa-solid fa-print" aria-hidden="true"></i> Print List
+      </button>
+      <a href="{{ url_for('new_sighting') }}" class="btn btn-cream">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Sighting
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="grid grid-2 mb-3">
+      <div class="card card-body">
+        <div class="flex-between mb-1">
+          <h2 style="font-size: 1.3rem; margin-bottom: 0;">Catalog Completion</h2>
+          <strong style="color: var(--forest-800); font-size: 1.2rem;">{{ progress_pct }}%</strong>
+        </div>
+        <p class="text-sm text-muted mb-2">
+          You have observed <strong>{{ catalog_seen }}</strong> of <strong>{{ catalog_total }}</strong> wild bird species in the BirdBuddy catalog
+          {% if entries|length > catalog_seen %} plus <strong>{{ entries|length - catalog_seen }}</strong> unlisted species{% endif %}.
+        </p>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: {{ progress_pct }}%;"></div>
+        </div>
+      </div>
+
+      <div class="card card-body">
+        <h2 style="font-size: 1.3rem; margin-bottom: 0.65rem;">Observed Families</h2>
+        {% if family_counts %}
+          <div class="flex-row">
+            {% for fam, cnt in family_counts %}
+              <span class="badge badge-habitat" style="font-size: 0.82rem; padding: 0.35rem 0.72rem;">
+                {{ fam }} <strong>({{ cnt }})</strong>
+              </span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-sm text-muted mb-0">Log your first sighting to see bird families tallied automatically.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="results-bar no-print">
+      <span><strong>{{ entries|length }}</strong> unique wild bird species on your life list.</span>
+      <form method="get" action="{{ url_for('life_list') }}" class="flex-row">
+        <label for="ll-sort" class="text-sm" style="font-weight:600;">Sort by:</label>
+        <select id="ll-sort" name="sort" class="form-control" style="width:auto; padding:0.4rem 0.75rem;" onchange="this.form.submit()">
+          <option value="first_desc" {% if sort == 'first_desc' %}selected{% endif %}>Newest First Seen</option>
+          <option value="first_asc" {% if sort == 'first_asc' %}selected{% endif %}>Oldest First Seen</option>
+          <option value="name_asc" {% if sort == 'name_asc' %}selected{% endif %}>Species Name (A–Z)</option>
+          <option value="count_desc" {% if sort == 'count_desc' %}selected{% endif %}>Most Observed</option>
+        </select>
+      </form>
+    </div>
+
+    {% if entries %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Species</th>
+              <th>Family / Habitat</th>
+              <th>First Seen</th>
+              <th>Latest Seen</th>
+              <th>Sightings</th>
+              <th>Total Birds</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in entries %}
+              <tr>
+                <td class="text-muted">{{ loop.index }}</td>
+                <td>
+                  <div class="flex-row" style="flex-wrap: nowrap;">
+                    {% if item['image_path'] %}
+                      <img src="{{ url_for('static', filename=item['image_path']) }}" alt="" class="sighting-thumb" />
+                    {% endif %}
+                    <div>
+                      {% if item['bird_slug'] %}
+                        <a href="{{ url_for('bird_detail', slug=item['bird_slug']) }}"><strong>{{ item['display_name'] }}</strong></a>
+                        <div class="text-sm" style="font-style:italic; color: var(--ink-soft);">{{ item['scientific_name'] }}</div>
+                      {% else %}
+                        <strong>{{ item['display_name'] }}</strong>
+                        <div class="text-sm text-muted">Unlisted wild species</div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div>{{ item['bird_family'] or 'Unlisted' }}</div>
+                  {% if item['habitat'] %}<span class="badge badge-habitat">{{ item['habitat'] }}</span>{% endif %}
+                </td>
+                <td style="white-space: nowrap;">{{ item['first_seen'] }}</td>
+                <td style="white-space: nowrap;">{{ item['last_seen'] }}</td>
+                <td><strong>{{ item['sighting_count'] }}</strong></td>
+                <td>{{ item['total_individuals'] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></div>
+        <h3>Your life list starts with one sighting</h3>
+        <p class="text-muted">Every unique species you log in your Sightings Journal automatically appears here.</p>
+        <a href="{{ url_for('new_sighting') }}" class="btn btn-primary mt-1">Record First Sighting</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

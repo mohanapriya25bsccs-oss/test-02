@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Ruby-throated Hummingbird (Archilochus colubris) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-ruby-throated-hummingbird" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5f2e9"/>
+      <stop offset="100%" stop-color="#f8f4e6"/>
+    </linearGradient>
+    <clipPath id="frame-ruby-throated-hummingbird">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-ruby-throated-hummingbird)">
+    <rect width="600" height="450" fill="url(#sky-ruby-throated-hummingbird)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#a5c2a0" opacity="0.34"/>
+    
+          <!-- Tubular coral flower -->
+          <path d="M465 450 Q458 340 438 252" stroke="#2f6642" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M438 252 Q408 228 386 226 Q418 205 448 232 Z" fill="#df5b57"/>
+          <path d="M438 252 Q415 268 388 260 Q412 246 436 244 Z" fill="#c74340"/>
+          <path d="M446 246 Q468 206 492 214 Q478 242 452 252 Z" fill="#ec746d"/>
+          <!-- Iridescent wings in motion -->
+          <path d="M262 216 Q210 120 156 112 Q188 188 244 234 Z" fill="#4f6b64" opacity="0.58"/>
+          <path d="M276 208 Q254 96 206 82 Q216 168 260 222 Z" fill="#2f524a" opacity="0.72"/>
+          <!-- Tail -->
+          <path d="M214 274 L148 318 L178 308 L170 332 L232 288 Z" fill="#1d4433"/>
+          <!-- Emerald body -->
+          <ellipse cx="272" cy="240" rx="58" ry="30" transform="rotate(-32 272 240)" fill="#2d7a4f"/>
+          <path d="M250 264 Q292 256 320 222 Q298 286 242 274 Z" fill="#e6ebe4"/>
+          <!-- Head & ruby throat -->
+          <circle cx="316" cy="196" r="24" fill="#247348"/>
+          <path d="M312 204 Q336 202 338 220 Q318 228 302 214 Z" fill="#d92243"/>
+          <circle cx="326" cy="192" r="4" fill="#111"/><circle cx="327" cy="191" r="1.4" fill="#fff"/>
+          <!-- Needle bill -->
+          <line x1="338" y1="196" x2="412" y2="232" stroke="#1e2220" stroke-width="4" stroke-linecap="round"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Ruby-throated Hummingbird</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Archilochus colubris · Field-Guide Plate</text>
+  </g>
+</svg>

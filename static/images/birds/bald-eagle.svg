@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Bald Eagle (Haliaeetus leucocephalus) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-bald-eagle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9e6ec"/>
+      <stop offset="100%" stop-color="#f3f1e9"/>
+    </linearGradient>
+    <clipPath id="frame-bald-eagle">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-bald-eagle)">
+    <rect width="600" height="450" fill="url(#sky-bald-eagle)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#46635b" opacity="0.34"/>
+    
+          <!-- Pine branch -->
+          <path d="M70 340 Q290 315 540 350" stroke="#4f3e2f" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <!-- Distant mountain peaks -->
+          <path d="M0 320 L120 210 L240 300 L370 190 L500 285 L600 230 L600 450 L0 450 Z" fill="#6d877e" opacity="0.32"/>
+          <!-- White tail -->
+          <path d="M262 288 L236 368 L286 364 L302 292 Z" fill="#f7f5f0" stroke="#c8c2b6" stroke-width="1.5"/>
+          <!-- Dark chocolate body & folded wings -->
+          <ellipse cx="300" cy="238" rx="68" ry="86" transform="rotate(8 300 238)" fill="#3b2b20"/>
+          <path d="M242 198 Q228 265 268 320 Q294 282 296 226 Z" fill="#2c2017"/>
+          <path d="M352 198 Q368 258 334 316 Q314 280 312 222 Z" fill="#4c382a"/>
+          <!-- Snow-white head & neck -->
+          <path d="M266 176 Q300 120 338 176 Q316 196 266 176 Z" fill="#faf9f6"/>
+          <circle cx="308" cy="140" r="30" fill="#faf9f6"/>
+          <circle cx="318" cy="136" r="4.5" fill="#e6b922"/><circle cx="318" cy="136" r="2.2" fill="#111"/>
+          <!-- Heavy hooked yellow bill -->
+          <path d="M332 132 Q370 130 374 156 Q360 156 352 148 L332 148 Z" fill="#e8b62c" stroke="#a67c14" stroke-width="1.5"/>
+          <!-- Yellow talons -->
+          <path d="M286 318 L284 334 M294 318 L294 336 M318 318 L320 336" stroke="#d9a828" stroke-width="5" stroke-linecap="round"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Bald Eagle</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Haliaeetus leucocephalus · Field-Guide Plate</text>
+  </g>
+</svg>

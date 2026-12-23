@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Atlantic Puffin (Fratercula arctica) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-atlantic-puffin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6e6ee"/>
+      <stop offset="100%" stop-color="#edf3f6"/>
+    </linearGradient>
+    <clipPath id="frame-atlantic-puffin">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-atlantic-puffin)">
+    <rect width="600" height="450" fill="url(#sky-atlantic-puffin)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#5d7d4d" opacity="0.34"/>
+    
+          <!-- Sea cliff grass & ocean -->
+          <rect x="0" y="295" width="600" height="155" fill="#4e7b94" opacity="0.35"/>
+          <path d="M0 322 Q180 296 390 328 Q500 344 600 320 L600 450 L0 450 Z" fill="#5d7d4d"/>
+          <circle cx="150" cy="336" r="6" fill="#e8b8c5"/><circle cx="445" cy="346" r="7" fill="#e8b8c5"/>
+          <!-- Feet -->
+          <path d="M276 312 L262 332 L292 332 Z" fill="#e66727"/>
+          <path d="M318 312 L310 332 L342 332 Z" fill="#e66727"/>
+          <!-- Plump body -->
+          <ellipse cx="298" cy="248" rx="68" ry="74" fill="#1e2226"/>
+          <path d="M286 196 Q344 198 352 252 Q346 312 292 316 Q266 266 286 196 Z" fill="#fbfbfa"/>
+          <!-- Head & pale cheek -->
+          <circle cx="316" cy="162" r="40" fill="#1e2226"/>
+          <ellipse cx="328" cy="166" rx="28" ry="26" fill="#dfe3e4"/>
+          <circle cx="326" cy="156" r="5" fill="#111"/>
+          <path d="M320 156 L332 156" stroke="#d93b26" stroke-width="2"/>
+          <!-- Sculpted colourful triangular bill -->
+          <path d="M352 148 L412 172 L352 186 Z" fill="#df4b26"/>
+          <path d="M352 148 L374 156 L372 182 L352 186 Z" fill="#4f6b82"/>
+          <path d="M372 156 L380 159 L378 180 L370 182 Z" fill="#f2c938"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Atlantic Puffin</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Fratercula arctica · Field-Guide Plate</text>
+  </g>
+</svg>

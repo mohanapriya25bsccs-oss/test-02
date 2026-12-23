@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Birdwatching Hotspots &amp; Map – BirdBuddy{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-flex">
+    <div>
+      <span class="section-kicker"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Leaflet &amp; OpenStreetMap</span>
+      <h1>Birdwatching Hotspots</h1>
+      <p>Discover wetlands, coastal lagoons, forest reserves, and alpine marshes using approximate public locations.</p>
+    </div>
+    <button type="button" id="locateBtn" class="btn btn-cream">
+      <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Center Near Me (Approx.)
+    </button>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="notice-banner mb-3">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true" style="color: var(--earth-600); margin-top:0.2rem;"></i>
+      <div>
+        <strong>Privacy &amp; Location Ethics:</strong> Map markers use <em>approximate public nature reserve coordinates</em> (sample educational directory). Clicking <strong>Center Near Me</strong> asks your explicit consent before requesting browser location, rounds your coordinates to ~1 km precision, and never sends or stores your private home location.
+      </div>
+    </div>
+
+    <form method="get" action="{{ url_for('hotspots') }}" class="filter-panel" id="hotspotFilterForm">
+      <div class="form-row-3" style="align-items: end;">
+        <div class="filter-field">
+          <label for="hs-q">Search Location or Species</label>
+          <input id="hs-q" type="search" name="q" value="{{ filters.q }}" class="form-control" placeholder="e.g. Lagoon, Crane, India, UK..." />
+        </div>
+        <div class="filter-field">
+          <label for="hs-habitat">Habitat Type</label>
+          <select id="hs-habitat" name="habitat" class="form-control">
+            <option value="">All Habitats</option>
+            {% for h in habitats %}
+              <option value="{{ h }}" {% if filters.habitat == h %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="flex-row" style="justify-content: flex-end;">
+          <a href="{{ url_for('hotspots') }}" class="btn btn-outline">Reset</a>
+          <button type="submit" class="btn btn-primary">Filter Map</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="geoStatus" class="alert alert-info mb-2" style="display:none;"></div>
+
+    <div class="map-layout">
+      <div>
+        <div id="hotspot-map" role="region" aria-label="Interactive OpenStreetMap displaying approximate public birdwatching reserves"></div>
+        <p id="mapFallbackNote" class="form-hint mt-1">
+          Tiles provided by &copy; OpenStreetMap contributors via Leaflet. Requires an internet connection to load live map tiles; hotspot details remain readable in the directory below when offline.
+        </p>
+      </div>
+
+      <div class="hotspot-list" id="hotspotList" aria-label="Birdwatching locations list">
+        {% for spot in hotspots %}
+          <article class="hotspot-item" data-hotspot-id="{{ spot['id'] }}" data-lat="{{ spot['approx_latitude'] }}" data-lng="{{ spot['approx_longitude'] }}" tabindex="0">
+            <div class="flex-between mb-1">
+              <strong style="color: var(--forest-950);">{{ spot['name'] }}</strong>
+              <span class="badge badge-habitat">{{ spot['habitat_type'] }}</span>
+            </div>
+            <div class="text-sm text-muted mb-1">
+              <i class="fa-solid fa-location-dot" style="color: var(--forest-600);" aria-hidden="true"></i>
+              {{ spot['region'] }}, {{ spot['country'] }} &middot; {{ spot['difficulty'] }} trail
+            </div>
+            <div class="text-sm text-muted mb-1"><strong>Best seasons:</strong> {{ spot['best_seasons'] }}</div>
+            <div class="text-sm text-muted mb-2"><strong>Notable:</strong> {{ spot['notable_species'] }}</div>
+            <div class="flex-between">
+              <span class="form-hint">Approx. {{ "%.2f"|format(spot['approx_latitude']) }}, {{ "%.2f"|format(spot['approx_longitude']) }}</span>
+              <a href="{{ url_for('new_sighting', hotspot=spot['slug']) }}" class="btn btn-sm btn-outline">Log Sighting</a>
+            </div>
+          </article>
+        {% else %}
+          <div class="empty-state">
+            <p class="text-muted mb-0">No birdwatching locations match your filter.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Detailed Directory Cards -->
+    <div class="mt-4">
+      <h2 style="font-size: 1.5rem;" class="mb-2">Visitor Tips &amp; Reserve Guides</h2>
+      <div class="grid grid-2">
+        {% for spot in hotspots %}
+          <div class="card card-body reveal">
+            <div class="flex-between mb-1">
+              <h3 style="font-size: 1.18rem; margin-bottom: 0;">{{ spot['name'] }}</h3>
+              <span class="badge badge-sample">Sample</span>
+            </div>
+            <div class="text-sm text-muted mb-1">{{ spot['region'] }}, {{ spot['country'] }} &middot; {{ spot['habitat_type'] }}</div>
+            <p class="text-sm text-muted mb-1">{{ spot['description'] }}</p>
+            <p class="form-hint mb-0"><i class="fa-solid fa-leaf" aria-hidden="true"></i> <strong>Tip:</strong> {{ spot['visitor_tips'] }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="hotspotsData" type="application/json">
+  [
+    {% for spot in hotspots %}
+      {
+        "id": {{ spot['id'] }},
+        "slug": {{ spot['slug']|tojson }},
+        "name": {{ spot['name']|tojson }},
+        "region": {{ spot['region']|tojson }},
+        "country": {{ spot['country']|tojson }},
+        "habitat_type": {{ spot['habitat_type']|tojson }},
+        "lat": {{ spot['approx_latitude'] }},
+        "lng": {{ spot['approx_longitude'] }},
+        "best_seasons": {{ spot['best_seasons']|tojson }},
+        "notable_species": {{ spot['notable_species']|tojson }},
+        "log_url": {{ url_for('new_sighting', hotspot=spot['slug'])|tojson }}
+      }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

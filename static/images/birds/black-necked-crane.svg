@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Black-necked Crane (Grus nigricollis) field-guide illustration">
+  <defs>
+    <linearGradient id="sky-black-necked-crane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9e8f2"/>
+      <stop offset="100%" stop-color="#f2f4f0"/>
+    </linearGradient>
+    <clipPath id="frame-black-necked-crane">
+      <rect x="0" y="0" width="600" height="450"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame-black-necked-crane)">
+    <rect width="600" height="450" fill="url(#sky-black-necked-crane)"/>
+    <ellipse cx="480" cy="95" rx="180" ry="70" fill="#ffffff" opacity="0.22"/>
+    <rect y="340" width="600" height="110" fill="#a89f82" opacity="0.34"/>
+    
+          <!-- Snow-dusted Himalayan peaks -->
+          <path d="M0 320 L110 170 L215 270 L325 140 L450 265 L600 185 L600 350 L0 350 Z" fill="#7c96a6" opacity="0.4"/>
+          <path d="M325 140 L292 180 L318 176 L334 188 L354 176 Z" fill="#fff" opacity="0.8"/>
+          <path d="M110 170 L84 206 L112 200 L132 208 Z" fill="#fff" opacity="0.75"/>
+          <!-- Legs -->
+          <line x1="262" y1="300" x2="255" y2="410" stroke="#222528" stroke-width="6" stroke-linecap="round"/>
+          <line x1="290" y1="300" x2="300" y2="410" stroke="#222528" stroke-width="6" stroke-linecap="round"/>
+          <!-- Silvery white body & black tail -->
+          <path d="M204 282 Q265 232 336 258 Q364 282 342 308 Q272 334 218 308 Z" fill="#eef1f0" stroke="#aeb6b8" stroke-width="2"/>
+          <path d="M196 284 Q228 290 232 328 Q198 320 190 296 Z" fill="#1e2022"/>
+          <!-- Velvet-black neck & head -->
+          <path d="M326 262 Q358 212 344 152 Q336 130 320 124" stroke="#1e2022" stroke-width="19" fill="none" stroke-linecap="round"/>
+          <circle cx="318" cy="122" r="15" fill="#1e2022"/>
+          <ellipse cx="320" cy="112" rx="9" ry="4" fill="#c0392b"/>
+          <circle cx="312" cy="120" r="2.8" fill="#ebd056"/>
+          <path d="M304 121 L262 132 L306 130 Z" fill="#bdb99a"/>
+        
+    <!-- Subtle naturalist plate vignette -->
+    <rect x="14" y="14" width="572" height="422" rx="10" fill="none" stroke="#1b4332" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="406" width="600" height="44" fill="#163a2b" fill-opacity="0.72"/>
+    <text x="24" y="433" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fcfaf6">Black-necked Crane</text>
+    <text x="576" y="432" font-family="Arial, sans-serif" font-size="11.5" font-style="italic" fill="#d8e9df" text-anchor="end">Grus nigricollis · Field-Guide Plate</text>
+  </g>
+</svg>

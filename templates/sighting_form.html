@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Edit Sighting{% else %}Record a Sighting{% endif %} – BirdBuddy{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-kicker"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Field Journal Entry</span>
+    <h1>{% if mode == 'edit' %}Edit Bird Sighting{% else %}Record a Wild Bird Sighting{% endif %}</h1>
+    <p>Log the species, date, time, general public area, and your personal field notes. Avoid entering exact private home addresses.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container" style="max-width: 780px;">
+    {% if errors %}
+      <div class="alert alert-error mb-3" role="alert">
+        <i class="fa-solid fa-circle-exclamation" aria-hidden="true" style="margin-top:0.2rem;"></i>
+        <div>
+          <strong>Please fix the following before saving:</strong>
+          <ul style="margin: 0.35rem 0 0; padding-left: 1.2rem;">
+            {% for err in errors %}
+              <li>{{ err }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="card card-body">
+      <form method="post" novalidate id="sightingForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <div class="form-group">
+          <label for="bird_id">Wild Bird Species <span style="color:#a13218;">*</span></label>
+          <select id="bird_id" name="bird_id" class="form-control" required>
+            <option value="">Select a species from the BirdBuddy catalog…</option>
+            {% for b in birds %}
+              <option value="{{ b['id'] }}" data-habitat="{{ b['habitat'] }}" {% if values.get('bird_id')|string == b['id']|string %}selected{% endif %}>
+                {{ b['common_name'] }} ({{ b['scientific_name'] }})
+              </option>
+            {% endfor %}
+            <option value="other" {% if values.get('bird_id') == 'other' %}selected{% endif %}>Other / Unlisted wild bird species</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="customSpeciesGroup" style="display: {% if values.get('bird_id') == 'other' %}flex{% else %}none{% endif %};">
+          <label for="custom_species_name">Unlisted Species Name <span style="color:#a13218;">*</span></label>
+          <input id="custom_species_name" type="text" name="custom_species_name" value="{{ values.get('custom_species_name', '') }}" maxlength="120" class="form-control" placeholder="Enter common or scientific name of wild bird" />
+          <span class="form-hint">Helpful if you spotted a wild species not yet in our sample catalog.</span>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="observed_date">Date Observed <span style="color:#a13218;">*</span></label>
+            <input id="observed_date" type="date" name="observed_date" value="{{ values.get('observed_date', today_iso) }}" max="{{ today_iso }}" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="observed_time">Time (optional)</label>
+            <input id="observed_time" type="time" name="observed_time" value="{{ values.get('observed_time', '') }}" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="individual_count">Count Observed <span style="color:#a13218;">*</span></label>
+            <input id="individual_count" type="number" name="individual_count" value="{{ values.get('individual_count', 1) }}" min="1" max="10000" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="hotspot_id">Known Public Reserve (optional)</label>
+            <select id="hotspot_id" name="hotspot_id" class="form-control">
+              <option value="">None / Other general location</option>
+              {% for h in hotspots %}
+                <option value="{{ h['id'] }}" data-label="{{ h['name'] }}, {{ h['region'] }}" data-habitat="{{ h['habitat_type'] }}" {% if values.get('hotspot_id')|string == h['id']|string %}selected{% endif %}>
+                  {{ h['name'] }} ({{ h['region'] }})
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="habitat_observed">Habitat Observed</label>
+            <select id="habitat_observed" name="habitat_observed" class="form-control">
+              <option value="">Select habitat…</option>
+              {% for hab in ['Wetlands', 'Forests', 'Grasslands', 'Coastal', 'Mountains', 'Urban Parks'] %}
+                <option value="{{ hab }}" {% if values.get('habitat_observed') == hab %}selected{% endif %}>{{ hab }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="general_location">General Location <span style="color:#a13218;">*</span></label>
+          <input id="general_location" type="text" name="general_location" value="{{ values.get('general_location', '') }}" maxlength="160" class="form-control" placeholder="e.g. Keoladeo Wetland Reserve, Bharatpur (general area only)" required />
+          <span class="form-hint"><i class="fa-solid fa-lock" aria-hidden="true"></i> Privacy tip: record general park, lake, or region names — never your exact home address or sensitive nest coordinates.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="weather_conditions">Weather &amp; Light Conditions (optional)</label>
+          <input id="weather_conditions" type="text" name="weather_conditions" value="{{ values.get('weather_conditions', '') }}" maxlength="100" class="form-control" placeholder="e.g. Cool misty dawn, light breeze, clear sky" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Personal Field Notes (optional)</label>
+          <textarea id="notes" name="notes" maxlength="2000" class="form-control" placeholder="Behavior, plumage details, vocalization, foraging notes…">{{ values.get('notes', '') }}</textarea>
+          <span class="form-hint"><span id="notesCounter">0</span> / 2,000 characters</span>
+        </div>
+
+        <div class="flex-between mt-3">
+          <a href="{{ url_for('sightings') }}" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+            {% if mode == 'edit' %}Save Changes{% else %}Save Sighting{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
